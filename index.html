@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>أسعار الدهب والفضة في العالم — ٣٠ بلد</title>
-<meta name="description" content="أسعار جرام الدهب بعملة كل بلد (٢٤ و٢٢ و٢١ و١٨ و١٤) وسعر الأونصة والجنيه الذهب والفضة، محسوبة من سعر الأونصة العالمي وسعر الصرف الرسمي، مع مقارنة بين البلدان وتحويل عملات وحاسبة دهب.">
+<meta name="description" content="أسعار جرام الدهب بعملة كل بلد (٢٤ و٢٢ و٢١ و١٨ و١٤) وسعر الأونصة والجنيه الذهب والفضة، محسوبة من سعر الأونصة العالمي وسعر الصرف الرسمي، مع مقارنة بين البلدان وتحويل عملات وحاسبة دهب وتنبيهات سعر.">
 <meta name="theme-color" content="#07070a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,14 +21,20 @@
 
   <header class="hdr">
     <div class="mark">Au</div>
-    <div>
-      <h1>أسعار الدهب</h1>
+    <div class="hdr-t">
+      <h1 id="appTitle">أسعار الدهب</h1>
       <p id="hdrSub">مصر · الجنيه المصري</p>
     </div>
     <div class="spacer"></div>
-    <button class="icon-btn" id="refresh" aria-label="تحديث الآن" title="تحديث الآن">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.2-6.9"/><path d="M21 3v6h-6"/></svg>
-    </button>
+    <div class="hdr-tools">
+      <button class="icon-btn" id="themeBtn" aria-label="الوضع النهاري" title="الوضع النهاري">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 12H2.2M21.8 12h-2.2M6.4 6.4L4.8 4.8M19.2 19.2l-1.6-1.6M17.6 6.4l1.6-1.6M4.8 19.2l1.6-1.6"/></svg>
+      </button>
+      <button class="icon-btn lang-btn" id="langBtn" aria-label="English" title="English">EN</button>
+      <button class="icon-btn" id="refresh" aria-label="تحديث الآن" title="تحديث الآن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.2-6.9"/><path d="M21 3v6h-6"/></svg>
+      </button>
+    </div>
   </header>
 
   <button class="cpick" id="pickBtn" aria-haspopup="dialog">
@@ -40,10 +46,17 @@
   <div class="status">
     <span class="dot" id="dot"></span>
     <span id="last">جارٍ تحميل الأسعار…</span>
-    <span class="auto">تحديث تلقائي كل دقيقة</span>
+    <span class="auto" id="autoLbl">تحديث تلقائي كل دقيقة</span>
   </div>
 
   <div class="banner" id="banner" hidden></div>
+  <div class="alertbar" id="alertBar" hidden>
+    <span class="ab-i">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+    </span>
+    <span class="ab-t" id="alertBarTxt"></span>
+    <button class="ab-x" id="alertBarX" aria-label="إغلاق">✕</button>
+  </div>
 
   <!-- ============ TAB: PRICES ============ -->
   <section id="tab-home">
@@ -61,27 +74,78 @@
         </div>
         <div class="hero-sp" id="heroSp"></div>
       </div>
+      <div class="hero-mk" id="heroMk" hidden></div>
       <div class="hero-note" id="heroNote"></div>
+      <button class="share-btn" id="shareBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V3.5"/><path d="M8 7.5l4-4 4 4"/><path d="M4.5 14v5.5A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>
+        <span id="shareLbl">شارك الأسعار</span>
+      </button>
+    </section>
+
+    <section class="card" id="alertCard">
+      <div class="card-h">
+        <span class="bar"></span><h2 id="alertTitle">تنبيهات السعر</h2>
+        <span class="chip" id="alertPermChip">—</span>
+      </div>
+      <div class="seg" id="alertDirSeg">
+        <button data-dir="above" class="on" id="alertAboveBtn">يوصل لـ</button>
+        <button data-dir="below" id="alertBelowBtn">ينزل تحت</button>
+      </div>
+      <div class="field">
+        <label id="alertKLbl">العيار</label>
+        <select id="alertKarat"></select>
+      </div>
+      <div class="field">
+        <label id="alertTLbl">السعر</label>
+        <input id="alertTarget" class="num" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+        <span class="cur-tag" id="alertCur">EGP</span>
+      </div>
+      <button class="swap-btn" id="alertAdd">أضف تنبيه</button>
+      <div id="alertList"></div>
+      <button class="swap-btn perm" id="alertPermBtn" hidden>فعّل الإشعارات</button>
+      <div class="hint" id="alertHint"></div>
+    </section>
+
+    <section class="card" id="mkCard">
+      <div class="card-h">
+        <span class="bar"></span><h2 id="mkTitle">المصنعية (تقديري)</h2>
+        <span class="chip" id="mkChip">0</span>
+      </div>
+      <div class="seg" id="mkSeg">
+        <button data-m="pct" class="on" id="mkPctBtn">نسبة %</button>
+        <button data-m="amt" id="mkAmtBtn">مبلغ / جرام</button>
+      </div>
+      <div class="field">
+        <label id="mkLbl">القيمة</label>
+        <input id="mkVal" class="num" type="number" inputmode="decimal" min="0" step="any" value="0">
+        <span class="cur-tag" id="mkUnit">%</span>
+      </div>
+      <div id="mkRows"></div>
+      <div class="hint" id="mkHint"></div>
     </section>
 
     <section class="card">
-      <div class="card-h"><span class="bar"></span><h2>كل الأسعار</h2><span class="chip" id="srcRow">—</span></div>
+      <div class="card-h"><span class="bar"></span><h2 id="allPricesTitle">كل الأسعار</h2><span class="chip" id="srcRow">—</span></div>
       <div id="priceList"></div>
     </section>
+  </section>
 
+  <!-- ============ TAB: METALS ============ -->
+  <section id="tab-metals" hidden>
     <section class="card">
-      <div class="card-h"><span class="bar"></span><h2>الفضة</h2><span class="chip" id="srcAg">—</span></div>
-      <div id="silverList"></div>
+      <div class="card-h"><span class="bar"></span><h2 id="metalsTitle">المعادن</h2><span class="chip" id="srcMetals">—</span></div>
+      <div id="metalList"></div>
+      <div class="hint" id="metalsHint"></div>
     </section>
   </section>
 
   <!-- ============ TAB: CHARTS ============ -->
   <section id="tab-charts" hidden>
     <section class="card">
-      <div class="card-h"><span class="bar"></span><h2>الرسم البياني</h2><span class="chip" id="chartRangeChip">قراءات محفوظة</span></div>
+      <div class="card-h"><span class="bar"></span><h2 id="chartsTitle">الرسم البياني</h2><span class="chip" id="chartRangeChip">قراءات محفوظة</span></div>
       <div class="seg" id="rangeSeg">
-        <button data-r="7" class="on">٧ أيام</button>
-        <button data-r="30">٣٠ يوم</button>
+        <button data-r="7" class="on" id="r7Btn">٧ أيام</button>
+        <button data-r="30" id="r30Btn">٣٠ يوم</button>
       </div>
       <div class="chips" id="chartChips"></div>
       <div class="chart-meta">
@@ -89,7 +153,10 @@
         <span class="pct" id="chartPct"></span>
         <span class="sub" id="chartSub"></span>
       </div>
-      <div class="chart" id="chartBox"></div>
+      <div class="chart" id="chartBox">
+        <div class="chart-tip" id="chartTip" hidden></div>
+      </div>
+      <div class="chart-hl" id="chartHL" hidden></div>
       <div class="hint" id="chartHint"></div>
     </section>
   </section>
@@ -97,52 +164,52 @@
   <!-- ============ TAB: COMPARE ============ -->
   <section id="tab-cmp" hidden>
     <section class="card">
-      <div class="card-h"><span class="bar"></span><h2>مقارنة بين بلدين</h2><span class="chip" id="srcCmp">—</span></div>
+      <div class="card-h"><span class="bar"></span><h2 id="cmpTitle">مقارنة بين بلدين</h2><span class="chip" id="srcCmp">—</span></div>
       <div class="cmp-sel">
         <button class="cmp-c" id="cmpA"><span class="flag" id="cmpAFlag">🇪🇬</span><b id="cmpAName">مصر</b></button>
-        <span class="cmp-vs">ضد</span>
+        <span class="cmp-vs" id="cmpVs">ضد</span>
         <button class="cmp-c" id="cmpB"><span class="flag" id="cmpBFlag">🇸🇦</span><b id="cmpBName">السعودية</b></button>
       </div>
-      <div class="crow-h"><span>البند</span><span id="cmpAHead">مصر</span><span id="cmpBHead">السعودية</span></div>
+      <div class="crow-h"><span id="cmpItemLbl">البند</span><span id="cmpAHead">مصر</span><span id="cmpBHead">السعودية</span></div>
       <div id="cmpRows"></div>
       <div class="verdict" id="cmpVerdict"></div>
-      <div class="hint" style="margin-top:9px">المقارنة بين سعر المعدن نفسه بعملتين مختلفتين، من غير مصنعية ولا دمغة، فمفيش فيها سعر سوق سوداء.</div>
+      <div class="hint" id="cmpNote" style="margin-top:9px"></div>
     </section>
   </section>
 
   <!-- ============ TAB: CURRENCIES ============ -->
   <section id="tab-cur" hidden>
     <section class="card">
-      <div class="card-h"><span class="bar"></span><h2>تحويل سريع</h2><span class="chip" id="srcFx">—</span></div>
+      <div class="card-h"><span class="bar"></span><h2 id="cvTitle">تحويل سريع</h2><span class="chip" id="srcFx">—</span></div>
       <div class="field">
-        <label>مبلغ</label>
+        <label id="cvAmtLbl">مبلغ</label>
         <input id="cvAmt" class="num" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="100">
         <select id="cvFrom"></select>
       </div>
       <button class="swap-btn" id="cvSwap">⇅ اعكس الاتجاه</button>
       <div class="field">
-        <label>يساوي</label>
+        <label id="cvOutLbl">يساوي</label>
         <input id="cvOut" class="num" type="text" readonly value="—" style="color:#f8ecc4">
         <select id="cvTo"></select>
       </div>
-      <div class="hint" id="cvHint">سعر الصرف الرسمي من المصدر المعلن، مش سعر السوق الموازي.</div>
+      <div class="hint" id="cvHint"></div>
     </section>
 
     <section class="card">
-      <div class="card-h"><span class="bar"></span><h2>العملات مقابل <span id="baseName">الجنيه المصري</span></h2>
+      <div class="card-h"><span class="bar"></span><h2><span id="curVsLbl">العملات مقابل</span> <span id="baseName">الجنيه المصري</span></h2>
         <button class="chip" id="baseBtn" style="cursor:pointer;font-family:inherit">تغيير</button>
       </div>
       <div id="curList"></div>
-      <div class="hint" style="margin-top:10px">العمود يعني: وحدة واحدة من العملة بتساوي كام من عملة البلد المختار.</div>
+      <div class="hint" id="curHint" style="margin-top:10px"></div>
     </section>
   </section>
 
   <!-- ============ TAB: CALCULATOR ============ -->
   <section id="tab-calc" hidden>
     <section class="card">
-      <div class="card-h"><span class="bar"></span><h2>حاسبة الدهب — <span id="calcCountry">مصر</span></h2><span class="chip" id="srcCalc">—</span></div>
+      <div class="card-h"><span class="bar"></span><h2><span id="calcTitleLbl">حاسبة الدهب</span> — <span id="calcCountry">مصر</span></h2><span class="chip" id="srcCalc">—</span></div>
       <div class="field">
-        <label>الوزن</label>
+        <label id="cWeightLbl">الوزن</label>
         <input id="cWeight" class="num" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="1">
         <select id="cUnit"></select>
       </div>
@@ -151,27 +218,27 @@
         <button data-w="20">٢٠ جم</button><button data-w="50">٥٠ جم</button><button data-w="100">١٠٠ جم</button>
         <button data-w="31.1035">أونصة</button>
       </div>
-      <div class="out"><span class="k">القيمة</span><span class="v num" id="cValue">—</span></div>
+      <div class="out"><span class="k" id="cValueLbl">القيمة</span><span class="v num" id="cValue">—</span></div>
       <div class="field">
-        <label>مبلغ</label>
+        <label id="cAmountLbl">مبلغ</label>
         <input id="cAmount" class="num" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
         <span style="font-size:11.5px;color:var(--muted);flex:0 0 auto" id="cCurLbl">جنيه مصري</span>
       </div>
       <div class="out"><span class="k" id="cBackK">يقابلها وزن</span><span class="v num" id="cBack">—</span></div>
-      <div class="hint">الحساب بسعر المعدن المعروض فوق (أونصة عالمية × سعر الصرف × معامل العيار)، من غير مصنعية ولا دمغة ولا ضريبة محلات.</div>
+      <div class="hint" id="calcHint"></div>
     </section>
   </section>
 
   <!-- ============ FOOTER ============ -->
   <section class="card foot" id="footCard">
-    <h3>مصادر الأسعار وتوقيتها</h3>
+    <h3 id="footTitle">مصادر الأسعار وتوقيتها</h3>
     <ul>
-      <li><span class="k">سعر الذهب العالمي (أونصة)</span><span class="vv" id="fGold">—</span></li>
-      <li><span class="k">سعر الفضة العالمي (أونصة)</span><span class="vv" id="fSilver">—</span></li>
-      <li><span class="k">أسعار الصرف الرسمية</span><span class="vv" id="fFx">—</span></li>
+      <li><span class="k" id="fGoldLbl">سعر الذهب العالمي (أونصة)</span><span class="vv" id="fGold">—</span></li>
+      <li><span class="k" id="fSilverLbl">سعر الفضة العالمي (أونصة)</span><span class="vv" id="fSilver">—</span></li>
+      <li><span class="k" id="fFxLbl">أسعار الصرف الرسمية</span><span class="vv" id="fFx">—</span></li>
     </ul>
     <div class="formula" id="fFormula">—</div>
-    <p>كل رقم في التطبيق محسوب من سعر الأونصة العالمي وسعر الصرف الرسمي، مفيش أرقام مكتوبة بالإيد. الأسعار استرشادية لقيمة المعدن، وسعر المحلات بيزيد عليها مصنعية ودمغة وضريبة. مفيش هنا سعر سوق سوداء.</p>
+    <p id="footNote"></p>
     <button class="install" id="install" hidden>ثبّت التطبيق على الشاشة الرئيسية</button>
   </section>
 
@@ -182,23 +249,27 @@
   <div class="tabs-in">
     <button class="tab on" data-tab="home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.6 9.6h3.6a1.9 1.9 0 0 1 0 3.8H9.9h3.6a1.9 1.9 0 0 1 0 3.8H9.6"/></svg>
-      <span>الأسعار</span>
+      <span id="tabLblHome">الأسعار</span>
+    </button>
+    <button class="tab" data-tab="metals">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l7.2 4.1v9.4L12 20.8 4.8 16.7V7.3z"/><path d="M12 3.2v17.6M4.8 7.3L12 11.6l7.2-4.3"/></svg>
+      <span id="tabLblMetals">المعادن</span>
     </button>
     <button class="tab" data-tab="charts">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5l5-5.5 4 3.5 8-9"/><path d="M3.5 20.5h17"/></svg>
-      <span>الرسم</span>
+      <span id="tabLblCharts">الرسم</span>
     </button>
     <button class="tab" data-tab="cmp">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17"/><path d="M7 8H4.5L7 3.5 9.5 8H7v4"/><path d="M17 16h2.5L17 20.5 14.5 16H17v-4"/></svg>
-      <span>مقارنة</span>
+      <span id="tabLblCmp">مقارنة</span>
     </button>
     <button class="tab" data-tab="cur">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h13l-3-3M20 15.5H7l3 3"/></svg>
-      <span>العملات</span>
+      <span id="tabLblCur">العملات</span>
     </button>
     <button class="tab" data-tab="calc">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="3"/><path d="M8 7.5h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
-      <span>الحاسبة</span>
+      <span id="tabLblCalc">الحاسبة</span>
     </button>
   </div>
 </nav>
@@ -218,6 +289,8 @@
   </div>
   <div class="clist" id="cList"></div>
 </div>
+
+<div class="toast" id="toast" hidden></div>
 
 <script src="app.js" defer></script>
 </body>
