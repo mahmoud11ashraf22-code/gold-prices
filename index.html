@@ -71,6 +71,15 @@
         </div>
         <div class="hero-sp" id="heroSp"></div>
       </div>
+      <div class="prem" id="premBox">
+        <div class="prem-h"><b id="premTitle">سعر المحل مقابل المعدن العالمي</b><span class="chip" id="premChip">—</span></div>
+        <div class="field">
+          <label id="premShopLbl">سعر المحل / جرام</label>
+          <input id="premShop" class="num" type="number" inputmode="decimal" min="0" step="any" placeholder="اختياري">
+          <span class="cur-tag" id="premCur">EGP</span>
+        </div>
+        <div class="hint" id="premHint"></div>
+      </div>
       <div class="fair" id="fairBox" hidden></div>
       <div class="hero-mk" id="heroMk" hidden></div>
 
@@ -174,6 +183,58 @@
       <div class="hint" id="zkHint"></div>
       <div class="hint" id="zkFormula" style="margin-top:7px"></div>
     </section>
+
+    <section class="card" id="kasrCard">
+      <div class="card-h"><span class="bar"></span><h2 id="kasrTitle">حاسبة الكسر</h2><span class="chip" id="kasrChip">—</span></div>
+      <div class="field">
+        <label id="kasrWeightLbl">الوزن</label>
+        <input id="kasrWeight" class="num" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+        <span class="cur-tag">جرام</span>
+      </div>
+      <div class="field">
+        <label id="kasrKaratLbl">العيار</label>
+        <select id="kasrKarat"></select>
+      </div>
+      <div class="out"><span class="k" id="kasrValLbl">قيمة المعدن</span><span class="v num" id="kasrVal">—</span></div>
+      <div class="hint" id="kasrHint"></div>
+    </section>
+
+    <section class="card" id="shabkaCard">
+      <div class="card-h"><span class="bar"></span><h2 id="shabkaTitle">حاسبة الشبكة</h2><span class="chip" id="shabkaChip">—</span></div>
+      <div class="field">
+        <label id="shabkaKaratLbl">العيار</label>
+        <select id="shabkaKarat"></select>
+      </div>
+      <div class="field">
+        <label id="shabkaGramsLbl">الوزن</label>
+        <input id="shabkaGrams" class="num" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+        <span class="cur-tag">جرام</span>
+      </div>
+      <div class="field">
+        <label id="shabkaMkLbl">مصنعية %</label>
+        <input id="shabkaMk" class="num" type="number" inputmode="decimal" min="0" step="any" value="0">
+        <span class="cur-tag">%</span>
+      </div>
+      <div class="out"><span class="k" id="shabkaTotalLbl">إجمالي الشبكة</span><span class="v num" id="shabkaTotal">—</span></div>
+      <div class="field">
+        <label id="shabkaBudgetLbl">أو ميزانيتك</label>
+        <input id="shabkaBudget" class="num" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+        <span class="cur-tag" id="shabkaCur">EGP</span>
+      </div>
+      <div class="out"><span class="k" id="shabkaGramsOutLbl">تجيب كام جرام</span><span class="v num" id="shabkaGramsOut">—</span></div>
+      <div class="hint" id="shabkaHint"></div>
+    </section>
+
+    <section class="card" id="unitsCard">
+      <div class="card-h"><span class="bar"></span><h2 id="unitsTitle">تحويل وحدات الوزن</h2><span class="chip" id="unitsChip">—</span></div>
+      <div class="field">
+        <label id="unitsValueLbl">القيمة</label>
+        <input id="unitsValue" class="num" type="number" inputmode="decimal" min="0" step="any" value="1">
+        <select id="unitsFrom"></select>
+      </div>
+      <div id="unitsOut"></div>
+      <div class="hint" id="unitsHint"></div>
+    </section>
   </section>
 
   <!-- ============ TAB 3: MORE ============ -->
@@ -215,6 +276,12 @@
       </div>
       <div class="chart-hl" id="chartHL" hidden></div>
       <div class="hint" id="chartHint"></div>
+    </section>
+
+    <section class="card" id="daysCard">
+      <div class="card-h"><span class="bar"></span><h2 id="daysTitle">آخر ١٠ أيام</h2><span class="chip" id="daysChip">—</span></div>
+      <div id="daysTable"></div>
+      <div class="hint" id="daysHint"></div>
     </section>
 
     <section class="card">
