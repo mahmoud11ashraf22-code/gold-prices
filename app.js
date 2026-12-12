@@ -461,6 +461,14 @@ ar:{
   chartCount:'عدد القراءات', chartSpan:'المدة المغطاة', chartLast:'آخر قراءة', chartDays:'يوم',
   chartHintTouch:'المس الرسم عشان تشوف تاريخ وسعر أي نقطة.',
   cmpTitle:'مقارنة بين بلدين', cmpVs:'ضد', cmpItem:'البند', cmpLocal:'الفرق محليًا', cmpUsd:'بالدولار',
+  cmpSame:'نفس السعر — مفيش فرق حقيقي',
+  cmpReal:'فرق حقيقي: {b} أغلى بـ {p}٪ بعد التحويل',
+  cmpNoDiff:'فرق السعر ٠٪',
+  cmpPriceDiff:'فرق السعر {p}',
+  cmpUsdBoth:'بالدولار: {a} مقابل {b}',
+  cmpFxOnly:'فرق العملة {p}٪ — مش فرق سعر',
+  cmpVerdictTxt:'الجرام عيار ٢٤ = {ua} دولار في {a} و {ub} دولار في {b}. الفرق اللي في الأرقام المحلية ({fx}٪) سببه سعر الصرف: الدولار = {ra} {ca} = {rb} {cb}، مش فرق في سعر الدهب.',
+  cmpNote2:'المقارنة بتتحول للدولار الأول، فالفرق الحقيقي هو فرق سعر المعدن بس. الأرقام المحلية بتختلف بسبب العملة، والفرق بينها مكتوب كفرق عملة مش فرق سعر. لو عايز تعرف فرق السعر الحقيقي في بلدك، اكتب سعر المحل اللي شايفه في كارت «سعر المحل مقابل المعدن» في تبويب الأسعار.',
   cmpNote:'المقارنة بين سعر المعدن نفسه بعملتين مختلفتين، من غير مصنعية ولا دمغة، فمفيش فيها سعر سوق سوداء.',
   cmpNoData:'مفيش سعر متاح للمقارنة دلوقتي.',
   cvTitle:'تحويل سريع', amount:'مبلغ', equals:'يساوي', swapDir:'⇅ اعكس الاتجاه',
@@ -555,6 +563,14 @@ en:{
   chartCount:'Readings', chartSpan:'Span', chartLast:'Last reading', chartDays:'days',
   chartHintTouch:'Touch the chart to see the date and price of any point.',
   cmpTitle:'Compare two countries', cmpVs:'vs', cmpItem:'Item', cmpLocal:'Local difference', cmpUsd:'In USD',
+  cmpSame:'Same price — no real difference',
+  cmpReal:'Real difference: {b} is {p}% higher after conversion',
+  cmpNoDiff:'Price difference 0%',
+  cmpPriceDiff:'Price difference {p}',
+  cmpUsdBoth:'In USD: {a} vs {b}',
+  cmpFxOnly:'Currency difference {p}% — not a price difference',
+  cmpVerdictTxt:'The 24K gram is ${ua} in {a} and ${ub} in {b}. The gap in the local numbers ({fx}%) comes from the exchange rate: USD = {ra} {ca} = {rb} {cb}, not from the gold price.',
+  cmpNote2:'This comparison converts to USD first, so the real difference is the metal price only. The local numbers differ because of the currency, and their gap is shown as a currency difference, not a price difference. To see a real local gap, type the shop price in the “Shop price vs world metal” card on the Prices tab.',
   cmpNote:'This compares the same metal price in two currencies, with no making charge or hallmark, so there is no black-market price in it.',
   cmpNoData:'No price available to compare right now.',
   cvTitle:'Quick convert', amount:'Amount', equals:'Equals', swapDir:'⇅ Swap direction',
@@ -1234,33 +1250,39 @@ function renderCmp(){
   var html = '';
   rows.forEach(function(r){
     var va = cmpVal(a.c, r.key), vb = cmpVal(b.c, r.key);
-    var localPct = (va > 0 && vb > 0) ? (vb - va) / va * 100 : null;
     var ua = (va > 0 && ra) ? va / ra : null;
     var ub = (vb > 0 && rb) ? vb / rb : null;
-    var usdPct = (ua > 0 && ub > 0) ? (ub - ua) / ua * 100 : null;
+    var pricePct = (ua > 0 && ub > 0) ? (ub - ua) / ua * 100 : null;
+    var fxPct = (va > 0 && vb > 0) ? (vb - va) / va * 100 : null;
+    var same = pricePct !== null && Math.abs(pricePct) < 0.5;
     html += '<div class="crow"><span class="k">' + esc(r.k) + '</span>' +
       '<span class="a">' + fmtPrice(va, a.cur) + '</span>' +
       '<span class="b">' + fmtPrice(vb, b.cur) + '</span></div>' +
-      '<div class="crow-sub">' + esc(t('cmpLocal')) + ' <b class="d ' + pctCls(localPct) + '">' +
-      (localPct === null ? '—' : fmtPct(localPct)) + '</b> · ' + esc(t('cmpUsd')) + ' <b class="d ' +
-      pctCls(usdPct) + '">' + (usdPct === null ? '—' : fmtPct(usdPct)) + '</b></div>';
+      '<div class="crow-usd">' +
+        '<span>' + esc(t('cmpUsdBoth', {a: ua > 0 ? '$' + nf(ua, 2) : '—', b: ub > 0 ? '$' + nf(ub, 2) : '—'})) + '</span>' +
+        '<b class="pr ' + (pricePct === null ? 'flat' : (same ? 'same' : pctCls(pricePct))) + '">' +
+          (pricePct === null ? '—' : (same ? esc(t('cmpNoDiff')) : esc(t('cmpPriceDiff', {p: fmtPct(pricePct)})))) + '</b>' +
+        '<em>' + (fxPct === null ? '' : esc(t('cmpFxOnly', {p: nf(Math.abs(fxPct), 2)}))) + '</em>' +
+      '</div>';
   });
   $('cmpRows').innerHTML = html;
   $('cmpItemLbl').textContent = t('cmpItem');
   $('cmpVs').textContent = t('cmpVs');
-  $('cmpNote').textContent = t('cmpNote');
+  $('cmpNote').textContent = t('cmpNote2');
 
   var ga = cmpVal(a.c, 'k24'), gb = cmpVal(b.c, 'k24');
   if (ga > 0 && gb > 0 && ra && rb){
-    var d = (gb - ga) / ga * 100;
-    var hi = d > 0 ? nm(b) : nm(a);
-    $('cmpVerdict').innerHTML = (state.lang === 'ar'
-      ? 'سعر المعدن واحد في البلدين: الجرام عيار ٢٤ = <b>' + nf(ga / ra, 2) + ' دولار</b> في ' + a.ar +
-        '، و <b>' + nf(gb / rb, 2) + ' دولار</b> في ' + b.ar + '. الفرق اللي فوق (<b>' + nf(Math.abs(d), 2) +
-        '%</b> أعلى في ' + hi + ') هو فرق عملة: الدولار = <b>' + fmtRate(ra) + ' ' + a.cur + '</b> = <b>' + fmtRate(rb) + ' ' + b.cur + '</b>.'
-      : 'The metal price is the same in both countries: the 24K gram is <b>$' + nf(ga / ra, 2) + '</b> in ' + a.en +
-        ' and <b>$' + nf(gb / rb, 2) + '</b> in ' + b.en + '. The difference above (<b>' + nf(Math.abs(d), 2) +
-        '%</b> higher in ' + hi + ') is a currency difference: USD = <b>' + fmtRate(ra) + ' ' + a.cur + '</b> = <b>' + fmtRate(rb) + ' ' + b.cur + '</b>.');
+    var ua = ga / ra, ub = gb / rb;
+    var pct = (ub - ua) / ua * 100;
+    var same = Math.abs(pct) < 0.5;
+    var fx = Math.abs((gb - ga) / ga * 100);
+    $('cmpVerdict').innerHTML =
+      '<div class="vb ' + (same ? 'same' : 'diff') + '">' +
+        (same ? esc(t('cmpSame')) : esc(t('cmpReal', {b: nm(pct > 0 ? b : a), p: nf(Math.abs(pct), 2)}))) + '</div>' +
+      '<div class="vx">' + esc(t('cmpVerdictTxt', {
+        ua: nf(ua, 2), ub: nf(ub, 2), a: nm(a), b: nm(b), fx: nf(fx, 2),
+        ra: fmtRate(ra), ca: a.cur, rb: fmtRate(rb), cb: b.cur
+      })) + '</div>';
   } else {
     $('cmpVerdict').textContent = t('cmpNoData');
   }
