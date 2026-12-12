@@ -572,7 +572,7 @@ function renderCmp(){
   if (ga > 0 && gb > 0 && ra && rb){
     var d = (gb - ga) / ga * 100;
     $('cmpVerdict').innerHTML = 'سعر المعدن واحد في البلدين: الجرام عيار ٢٤ = <b>' + nf(ga / ra, 2) +
-      ' دولار</b> في ' + a.ar + ' و<b>' + nf(gb / rb, 2) + ' دولار</b> في ' + b.ar + '. ' +
+      ' دولار</b> في ' + a.ar + '، و <b>' + nf(gb / rb, 2) + ' دولار</b> في ' + b.ar + '. ' +
       'الفرق اللي فوق (<b>' + nf(Math.abs(d), 2) + '%</b> أعلى في ' + (d > 0 ? b.ar : a.ar) + ') هو فرق عملة: ' +
       'الدولار = <b>' + fmtRate(ra) + ' ' + a.cur + '</b> = <b>' + fmtRate(rb) + ' ' + b.cur + '</b>.';
   } else {
