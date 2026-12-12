@@ -581,3 +581,22 @@ button{font-family:inherit}
 [data-theme="light"] .prem .field{background:#fffdf7}
 [data-theme="light"] .urow{border-bottom-color:rgba(150,110,30,.14)}
 [data-theme="light"] .dtab-r{border-bottom-color:rgba(150,110,30,.14)}
+
+/* ================= comparison: real price gap first, currency gap as a footnote ================= */
+.crow-usd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:flex-end;
+  padding:0 0 9px;margin-top:-4px;font-size:10px;color:#8b867c;
+  border-bottom:1px solid rgba(255,255,255,.055)}
+.crow-usd .pr{font-size:11px;font-weight:800;color:var(--up)}
+.crow-usd .pr.same{color:#9fd8b4}
+.crow-usd .pr.up{color:var(--down)}
+.crow-usd .pr.down{color:var(--up)}
+.crow-usd .pr.flat{color:#8b867c}
+.crow-usd em{font-style:normal;color:#6f6a62;font-size:9.5px}
+.verdict .vb{font-size:15px;font-weight:800;line-height:1.5;margin-bottom:6px}
+.verdict .vb.same{color:var(--up)}
+.verdict .vb.diff{color:#ffcf7a}
+.verdict .vx{font-size:11px;color:#a8a29a;line-height:1.85}
+[data-theme="light"] .crow-usd{color:#8a8172;border-bottom-color:rgba(150,110,30,.14)}
+[data-theme="light"] .crow-usd em{color:#9a9082}
+[data-theme="light"] .verdict .vb.same{color:#1c6b40}
+[data-theme="light"] .verdict .vx{color:#5d5445}
