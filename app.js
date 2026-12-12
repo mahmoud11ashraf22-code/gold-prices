@@ -8,7 +8,8 @@ var FX_URL = 'https://open.er-api.com/v6/latest/USD';
 var FX_BACKUP = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json';
 var LS = { country:'gp_country_v2', base:'gp_base_v2', last:'gp_last_v2', hist:'gp_hist_v2',
            lang:'gp_lang_v1', theme:'gp_theme_v1', mk:'gp_mk_v1', alerts:'gp_alerts_v1',
-           maink:'gp_maink_v1', zk:'gp_zk_v1', daily:'gp_daily_v1' };
+           maink:'gp_maink_v1', zk:'gp_zk_v1', daily:'gp_daily_v1',
+           prem:'gp_prem_v1', kasr:'gp_kasr_v1', shabka:'gp_shabka_v1', units:'gp_units_v1' };
 var H_STEP = 10*60*1000, H_KEEP = 91*24*3600*1000, H_MAX = 14000;
 
 var CUR = {
@@ -495,6 +496,19 @@ ar:{
   dailyBadTime:'اكتب وقت صحيح.', dailySent:'الإشعار اليومي اتفعّل على {t}.',
   dailyOffMsg:'الإشعار اليومي اتقفل.',
   range90:'٩٠ يوم', last90:'آخر ٩٠ يوم',
+  premTitle:'سعر المحل مقابل المعدن العالمي', premShop:'سعر المحل / جرام',
+  premEmpty:'اكتب سعر الجرام اللي شايفه في المحل، ونحسبهالك فرق عن قيمة المعدن العالمي بنفس العملة.',
+  premDiff:'المعدن العالمي {m} {c} · سعر المحل {s} {c}',
+  premAbove:'المحل أغلى من المعدن بـ {p}٪', premBelow:'المحل أرخص من المعدن بـ {p}٪', premSame:'المحل على سعر المعدن تقريبًا',
+  kasrTitle:'حاسبة الكسر', kasrWeight:'الوزن', kasrKarat:'العيار', kasrVal:'قيمة المعدن',
+  kasrHint:'ده سعر المعدن بس (وزن × سعر الجرام من العيار). المحلات بتخصم من سعر المعدن لما تشتري كسر، والخصم بيختلف من محل لمحل، فالتطبيق مش بيقدّره.',
+  shabkaTitle:'حاسبة الشبكة', shabkaKarat:'العيار', shabkaGrams:'الوزن', shabkaMk:'مصنعية %',
+  shabkaTotal:'إجمالي الشبكة', shabkaBudget:'أو ميزانيتك', shabkaGramsOut:'تجيب كام جرام',
+  shabkaHint:'الإجمالي = (الوزن × سعر الجرام من العيار) × (١ + المصنعية٪). والجرامات من الميزانية = الميزانية ÷ (سعر الجرام × (١ + المصنعية٪)).',
+  unitsTitle:'تحويل وحدات الوزن', unitsValue:'القيمة', unitsHint:'الوحدات: جرام = ١ · تولة = ١١.٦٦٣٨ جم · أونصة = ٣١.١٠٣٥ جم · قيراط وزن = ٠.٢ جم · كيلو = ١٠٠٠ جم.',
+  daysTitle:'آخر ١٠ أيام', daysDate:'التاريخ', daysPrice:'سعر الجرام', daysChange:'التغير',
+  daysNoData:'مفيش قراءات كفاية لآخر ١٠ أيام. الجدول بيتبني من قراءات التطبيق المحفوظة على جهازك (قراءة كل ١٠ دقايق على الأقل)، وبيظهر أول ما يبقى فيه يومين على الأقل.',
+  daysHint:'كل صف: آخر سعر اتسجل في اليوم ده لجرام {k}، والتغير عن آخر سعر في اليوم اللي قبله.',
   footKarats:'العيارات الافتراضية ٢٤ / ٢١ / ١٨ للبلاد اللي سوقها مش متأكدين منه، ومكتوب جنب كل بلد العيارات اللي بيعرضها. القايمة كلها بالمنطقة: الخليج، الشام، شمال أفريقيا، أوروبا، آسيا، الأمريكتين، أفريقيا، أوقيانوسيا.',
   sheetCountry:'اختار البلد', sheetA:'البلد الأول', sheetB:'البلد التاني',
   searchPh:'ابحث باسم البلد أو العملة…', noRes:'مفيش بلد بالاسم ده',
@@ -576,6 +590,19 @@ en:{
   dailyBadTime:'Enter a valid time.', dailySent:'Daily notification set for {t}.',
   dailyOffMsg:'Daily notification turned off.',
   range90:'90 days', last90:'Last 90 days',
+  premTitle:'Shop price vs world metal', premShop:'Shop price / gram',
+  premEmpty:'Type the gram price you see in a shop and we show the gap from the world metal value in the same currency.',
+  premDiff:'World metal {m} {c} · shop {s} {c}',
+  premAbove:'The shop is {p}% above the metal', premBelow:'The shop is {p}% below the metal', premSame:'The shop is about at the metal price',
+  kasrTitle:'Scrap gold calculator', kasrWeight:'Weight', kasrKarat:'Karat', kasrVal:'Metal value',
+  kasrHint:'This is the metal value only (weight × price per gram at that karat). Shops pay less than the metal value for scrap, and the discount differs by shop, so the app does not estimate it.',
+  shabkaTitle:'Bridal set calculator', shabkaKarat:'Karat', shabkaGrams:'Weight', shabkaMk:'Making charge %',
+  shabkaTotal:'Set total', shabkaBudget:'Or your budget', shabkaGramsOut:'Grams you get',
+  shabkaHint:'Total = (weight × price per gram at that karat) × (1 + making charge%). Grams from a budget = budget ÷ (price per gram × (1 + making charge%)).',
+  unitsTitle:'Weight unit converter', unitsValue:'Value', unitsHint:'Units: gram = 1 · tola = 11.6638 g · ounce = 31.1035 g · qirat (weight) = 0.2 g · kilo = 1000 g.',
+  daysTitle:'Last 10 days', daysDate:'Date', daysPrice:'Gram price', daysChange:'Change',
+  daysNoData:'Not enough readings for the last 10 days. This table is built from the readings the app saved on your device (at least one every 10 minutes) and shows up once there are two days.',
+  daysHint:'Each row is the last price saved that day for the {k} gram, and the change from the last price of the day before.',
   footKarats:'24 / 21 / 18 are the default karats where a market is not verified, and the karats shown next to each country are the ones it lists. The whole list is grouped by region: Gulf, Levant, North Africa, Europe, Asia, Americas, Africa, Oceania.',
   sheetCountry:'Choose country', sheetA:'First country', sheetB:'Second country',
   searchPh:'Search by country or currency…', noRes:'No country matches that name',
@@ -609,7 +636,8 @@ var state = {
   goldSrc:'', fxSrc:'', live:false, lastOk:0, loading:false,
   pickFor:'main', prev:null, hist:[], installEvt:null, flash:false,
   lang:'ar', theme:'dark', mk:{mode:'pct', val:0}, alerts:[], cmpA:'EG', cmpB:'SA', alertDir:'above',
-  mainK:0, zk:{w:85, k:0}, daily:{on:false, time:'10:00', lastDay:''}
+  mainK:0, zk:{w:85, k:0}, daily:{on:false, time:'10:00', lastDay:''},
+  prem:0, kasr:{w:0, k:0}, shabka:{k:0, g:0, mk:0, b:0}, units:{v:1, from:'g'}
 };
 
 /* ================= helpers ================= */
@@ -944,6 +972,7 @@ function renderHome(){
   });
   $('karatTiles').innerHTML = tiles;
   renderFair();
+  renderPrem();
 
   var hv = mkApply(v), mkEl = $('heroMk');
   if (mkVal() && hv){
@@ -1606,7 +1635,13 @@ var LBL = {
   tabLblHome:'tabHome', tabLblCalc:'tabCalc', tabLblMore:'tabMore',
   zkTitle:'zkTitle', zkWeightLbl:'zkWeight', zkKaratLbl:'zkKarat',
   zkValueLbl:'zkValue', zkOutLbl:'zkZakat',
-  dailyTitle:'dailyTitle', dailyTimeLbl:'dailyTime'
+  dailyTitle:'dailyTitle', dailyTimeLbl:'dailyTime',
+  premTitle:'premTitle', premShopLbl:'premShop',
+  kasrTitle:'kasrTitle', kasrWeightLbl:'kasrWeight', kasrKaratLbl:'kasrKarat', kasrValLbl:'kasrVal',
+  shabkaTitle:'shabkaTitle', shabkaKaratLbl:'shabkaKarat', shabkaGramsLbl:'shabkaGrams',
+  shabkaMkLbl:'shabkaMk', shabkaTotalLbl:'shabkaTotal', shabkaBudgetLbl:'shabkaBudget', shabkaGramsOutLbl:'shabkaGramsOut',
+  unitsTitle:'unitsTitle', unitsValueLbl:'unitsValue',
+  daysTitle:'daysTitle'
 };
 function applyLang(){
   Object.keys(LBL).forEach(function(id){
@@ -1626,6 +1661,11 @@ function applyLang(){
   fillCurSelects();
   renderZk();
   renderDaily();
+  renderPrem();
+  renderKasr();
+  renderShabka();
+  renderUnits();
+  renderDays();
 }
 function setLang(lg, save){
   state.lang = lg === 'en' ? 'en' : 'ar';
@@ -1730,6 +1770,10 @@ function renderAll(flash){
   renderCur();
   renderCalc();
   renderZk();
+  renderKasr();
+  renderShabka();
+  renderUnits();
+  renderDays();
   renderAlerts();
   renderPerm();
   state.flash = false;
@@ -1944,6 +1988,148 @@ function dailyToggle(){
   toast(t('dailySent', {t: tv}));
 }
 
+/* ================= shop price vs world metal ================= */
+function metalGram(k){
+  var c = CMAP[state.cc], r = rt(liveSnap(), c.cur);
+  if (!r || !(state.x > 0)) return null;
+  return state.x / OZ * (k / 24) * r;
+}
+function renderPrem(){
+  var c = CMAP[state.cc], cur = c.cur, k = mainK(c);
+  if (!$('premBox')) return;
+  var m = metalGram(k);
+  $('premCur').textContent = cur;
+  var shop = parseFloat($('premShop').value);
+  if (!m || !(shop > 0)){
+    $('premChip').textContent = m ? fmtPrice(m, cur) + ' ' + cur : '—';
+    $('premHint').textContent = m
+      ? t('premEmpty') + ' · ' + t('premDiff', {m: fmtPrice(m, cur), s: '—', c: cur})
+      : t('premEmpty');
+    return;
+  }
+  var d = (shop - m) / m * 100;
+  $('premChip').textContent = fmtPct(d);
+  $('premChip').style.color = d > 0 ? 'var(--down)' : (d < 0 ? 'var(--up)' : '');
+  $('premHint').textContent = t('premDiff', {m: fmtPrice(m, cur), s: fmtPrice(shop, cur), c: cur}) + ' · ' +
+    (Math.abs(d) < 0.5 ? t('premSame') : t(d > 0 ? 'premAbove' : 'premBelow', {p: nf(Math.abs(d), 1)}));
+}
+
+/* ================= scrap (kasr) ================= */
+function karatList(c){
+  var out = [];
+  c.k.concat([24,22,21,18,14,9]).forEach(function(k){ if (out.indexOf(k) < 0) out.push(k); });
+  out.sort(function(a,b){ return b - a; });
+  return out;
+}
+function fillKaratSel(sel, want){
+  if (!sel) return 0;
+  var list = karatList(CMAP[state.cc]), opts = '';
+  list.forEach(function(k){ opts += '<option value="' + k + '">' + esc(karatLabel(k)) + '</option>'; });
+  sel.innerHTML = opts;
+  var v = (want && list.indexOf(+want) >= 0) ? +want : mainK(CMAP[state.cc]);
+  sel.value = String(v);
+  return v;
+}
+function renderKasr(){
+  var c = CMAP[state.cc], cur = c.cur;
+  if (!$('kasrKarat')) return;
+  var k = fillKaratSel($('kasrKarat'), state.kasr.k || $('kasrKarat').value);
+  var w = parseFloat($('kasrWeight').value);
+  $('kasrHint').textContent = t('kasrHint');
+  var per = valOf(liveSnap(), state.cc, 'k' + k);
+  if (!(w > 0) || !per){ $('kasrVal').textContent = '—'; $('kasrChip').textContent = '—'; return; }
+  var v = w * per;
+  $('kasrVal').textContent = fmtPrice(v, cur) + ' ' + cur;
+  $('kasrChip').textContent = karatLabel(k);
+}
+
+/* ================= bridal set (shabka) ================= */
+function renderShabka(){
+  var c = CMAP[state.cc], cur = c.cur;
+  if (!$('shabkaKarat')) return;
+  var k = fillKaratSel($('shabkaKarat'), state.shabka.k || $('shabkaKarat').value);
+  var g = parseFloat($('shabkaGrams').value);
+  var mk = parseFloat($('shabkaMk').value);
+  var bud = parseFloat($('shabkaBudget').value);
+  if (!isFinite(mk) || mk < 0) mk = 0;
+  var per = valOf(liveSnap(), state.cc, 'k' + k);
+  var unit = per ? per * (1 + mk / 100) : null;
+  $('shabkaCur').textContent = cur;
+  $('shabkaChip').textContent = karatLabel(k);
+  $('shabkaHint').textContent = t('shabkaHint');
+  if (!(g > 0) || !unit){ $('shabkaTotal').textContent = '—'; }
+  else $('shabkaTotal').textContent = fmtPrice(g * unit, cur) + ' ' + cur;
+  if (!(bud > 0) || !unit){ $('shabkaGramsOut').textContent = '—'; }
+  else $('shabkaGramsOut').textContent = nf(bud / unit, 2) + ' ' + t('gram');
+}
+
+/* ================= weight units ================= */
+var UNITS_W = [
+  {k:'g', g:1, ar:'جرام', en:'gram'},
+  {k:'tola', g:11.6638, ar:'تولة', en:'tola'},
+  {k:'oz', g:31.1035, ar:'أونصة', en:'ounce'},
+  {k:'qirat', g:0.2, ar:'قيراط وزن', en:'qirat (weight)'},
+  {k:'kg', g:1000, ar:'كيلو', en:'kilo'}
+];
+function unitName(u){ return state.lang === 'ar' ? u.ar : u.en; }
+function renderUnits(){
+  var sel = $('unitsFrom');
+  if (!sel) return;
+  var prev = sel.value, opts = '';
+  UNITS_W.forEach(function(u){ opts += '<option value="' + u.k + '">' + esc(unitName(u)) + '</option>'; });
+  sel.innerHTML = opts;
+  sel.value = (prev && UNITS_W.some(function(u){ return u.k === prev; })) ? prev : (state.units.from || 'g');
+  var from = sel.value;
+  var fu = UNITS_W.filter(function(u){ return u.k === from; })[0] || UNITS_W[0];
+  var v = parseFloat($('unitsValue').value);
+  var html = '';
+  if (v > 0){
+    var grams = v * fu.g;
+    UNITS_W.forEach(function(u){
+      if (u.k === from) return;
+      html += '<div class="urow"><b>' + esc(unitName(u)) + '</b><span class="num" dir="ltr">' + nf(grams / u.g, 4) + '</span></div>';
+    });
+    html += '<div class="urow total"><b>' + (state.lang === 'ar' ? 'الوزن بالجرام' : 'Weight in grams') + '</b><span class="num" dir="ltr">' + nf(grams, 4) + '</span></div>';
+  }
+  $('unitsOut').innerHTML = html;
+  $('unitsChip').textContent = from === 'g' ? (state.lang === 'ar' ? 'من الجرام' : 'from gram') : unitName(fu);
+  $('unitsHint').textContent = t('unitsHint');
+}
+
+/* ================= last 10 days table ================= */
+function renderDays(){
+  var box = $('daysTable');
+  if (!box) return;
+  var c = CMAP[state.cc], cur = c.cur, k = mainK(c);
+  var pts = series(state.cc, 'k' + k, 10);
+  $('daysChip').textContent = karatLabel(k);
+  $('daysHint').textContent = t('daysHint', {k: loc(k)});
+  var days = [], map = {};
+  pts.forEach(function(p){
+    var d = new Date(p.t);
+    var key = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    if (!map[key]){ map[key] = {key: key, last: p.v, n: 0}; days.push(key); }
+    map[key].last = p.v;
+    map[key].n++;
+  });
+  days.sort();
+  if (days.length < 2){
+    box.innerHTML = '<div class="empty">' + esc(t('daysNoData')) + '</div>';
+    return;
+  }
+  var html = '<div class="dtab-h"><span>' + esc(t('daysDate')) + '</span><span>' + esc(t('daysPrice')) + '</span><span>' + esc(t('daysChange')) + '</span></div>';
+  for (var i = days.length - 1; i >= 0; i--){
+    var d = map[days[i]];
+    var prev = i > 0 ? map[days[i-1]].last : null;
+    var ch = (prev && prev > 0) ? (d.last - prev) / prev * 100 : null;
+    var dt = days[i].slice(8, 10) + '/' + days[i].slice(5, 7);
+    html += '<div class="dtab-r"><span class="num">' + dt + '</span>' +
+      '<span class="num">' + fmtPrice(d.last, cur) + ' ' + esc(cur) + '</span>' +
+      '<span class="d ' + (ch === null ? 'flat' : pctCls(ch)) + '">' + (ch === null ? '—' : fmtPct(ch)) + '</span></div>';
+  }
+  box.innerHTML = html;
+}
+
 /* ================= init ================= */
 function init(){
   state.lang = lsGet(LS.lang, 'ar') === 'en' ? 'en' : 'ar';
@@ -1979,6 +2165,19 @@ function init(){
   if (zk && isFinite(zk.w) && zk.w > 0) $('zkWeight').value = zk.w;
   if (zk && isFinite(zk.k) && zk.k > 0) state.zk.k = zk.k;
   renderZk(); renderDaily(); postDaily();
+  var pr = lsJSON(LS.prem, null); if (pr && isFinite(pr.v) && pr.v > 0) $('premShop').value = pr.v;
+  var ks = lsJSON(LS.kasr, null);
+  if (ks){ if (isFinite(ks.w) && ks.w > 0) $('kasrWeight').value = ks.w; if (isFinite(ks.k)) state.kasr.k = ks.k; }
+  var sb = lsJSON(LS.shabka, null);
+  if (sb){
+    if (isFinite(sb.g) && sb.g > 0) $('shabkaGrams').value = sb.g;
+    if (isFinite(sb.mk)) $('shabkaMk').value = sb.mk;
+    if (isFinite(sb.b) && sb.b > 0) $('shabkaBudget').value = sb.b;
+    if (isFinite(sb.k)) state.shabka.k = sb.k;
+  }
+  var un = lsJSON(LS.units, null);
+  if (un){ if (isFinite(un.v) && un.v > 0) $('unitsValue').value = un.v; if (un.from) state.units.from = un.from; }
+  renderPrem(); renderKasr(); renderShabka(); renderUnits(); renderDays();
   renderAll(false);
   renderPerm();
   if (state.lastOk){
@@ -2040,6 +2239,33 @@ function init(){
   ['cWeight','cAmount'].forEach(function(id){ $(id).addEventListener('input', calcRun); });
   $('zkWeight').addEventListener('input', function(){ renderZk(); saveZk(); });
   $('zkKarat').addEventListener('change', function(){ renderZk(); saveZk(); });
+  $('premShop').addEventListener('input', function(){
+    var v = parseFloat(this.value); state.prem = (isFinite(v) && v > 0) ? v : 0;
+    lsSet(LS.prem, JSON.stringify({v: state.prem})); renderPrem();
+  });
+  $('kasrWeight').addEventListener('input', function(){
+    state.kasr.w = parseFloat(this.value) || 0; lsSet(LS.kasr, JSON.stringify(state.kasr)); renderKasr();
+  });
+  $('kasrKarat').addEventListener('change', function(){
+    state.kasr.k = +this.value || 0; lsSet(LS.kasr, JSON.stringify(state.kasr)); renderKasr();
+  });
+  ['shabkaGrams','shabkaMk','shabkaBudget'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      state.shabka.g = parseFloat($('shabkaGrams').value) || 0;
+      state.shabka.mk = parseFloat($('shabkaMk').value) || 0;
+      state.shabka.b = parseFloat($('shabkaBudget').value) || 0;
+      lsSet(LS.shabka, JSON.stringify(state.shabka)); renderShabka();
+    });
+  });
+  $('shabkaKarat').addEventListener('change', function(){
+    state.shabka.k = +this.value || 0; lsSet(LS.shabka, JSON.stringify(state.shabka)); renderShabka();
+  });
+  $('unitsValue').addEventListener('input', function(){
+    state.units.v = parseFloat(this.value) || 0; lsSet(LS.units, JSON.stringify(state.units)); renderUnits();
+  });
+  $('unitsFrom').addEventListener('change', function(){
+    state.units.from = this.value; lsSet(LS.units, JSON.stringify(state.units)); renderUnits();
+  });
   $('dailyBtn').addEventListener('click', dailyToggle);
   $('dailyTime').addEventListener('change', function(){
     state.daily.time = this.value || '10:00'; dailySave(); postDaily(); renderDaily();
