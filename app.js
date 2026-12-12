@@ -7,77 +7,417 @@ var API = 'https://api.gold-api.com/price/';
 var FX_URL = 'https://open.er-api.com/v6/latest/USD';
 var FX_BACKUP = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json';
 var LS = { country:'gp_country_v2', base:'gp_base_v2', last:'gp_last_v2', hist:'gp_hist_v2',
-           lang:'gp_lang_v1', theme:'gp_theme_v1', mk:'gp_mk_v1', alerts:'gp_alerts_v1' };
-var H_STEP = 10*60*1000, H_KEEP = 31*24*3600*1000, H_MAX = 4200;
+           lang:'gp_lang_v1', theme:'gp_theme_v1', mk:'gp_mk_v1', alerts:'gp_alerts_v1',
+           maink:'gp_maink_v1', zk:'gp_zk_v1', daily:'gp_daily_v1' };
+var H_STEP = 10*60*1000, H_KEEP = 91*24*3600*1000, H_MAX = 14000;
 
 var CUR = {
-  USD:{ar:'دولار أمريكي',en:'US Dollar',d:2}, EGP:{ar:'جنيه مصري',en:'Egyptian Pound',d:0},
-  SAR:{ar:'ريال سعودي',en:'Saudi Riyal',d:2}, AED:{ar:'درهم إماراتي',en:'UAE Dirham',d:2},
-  KWD:{ar:'دينار كويتي',en:'Kuwaiti Dinar',d:3}, QAR:{ar:'ريال قطري',en:'Qatari Riyal',d:2},
-  BHD:{ar:'دينار بحريني',en:'Bahraini Dinar',d:3}, OMR:{ar:'ريال عماني',en:'Omani Rial',d:3},
-  JOD:{ar:'دينار أردني',en:'Jordanian Dinar',d:3}, LBP:{ar:'ليرة لبنانية',en:'Lebanese Pound',d:0},
-  LYD:{ar:'دينار ليبي',en:'Libyan Dinar',d:2}, TND:{ar:'دينار تونسي',en:'Tunisian Dinar',d:3},
-  DZD:{ar:'دينار جزائري',en:'Algerian Dinar',d:0}, MAD:{ar:'درهم مغربي',en:'Moroccan Dirham',d:2},
-  SDG:{ar:'جنيه سوداني',en:'Sudanese Pound',d:0}, IQD:{ar:'دينار عراقي',en:'Iraqi Dinar',d:0},
-  TRY:{ar:'ليرة تركية',en:'Turkish Lira',d:2}, GBP:{ar:'جنيه إسترليني',en:'British Pound',d:2},
-  EUR:{ar:'يورو',en:'Euro',d:2}, CAD:{ar:'دولار كندي',en:'Canadian Dollar',d:2},
-  AUD:{ar:'دولار أسترالي',en:'Australian Dollar',d:2}, INR:{ar:'روبية هندية',en:'Indian Rupee',d:0},
-  PKR:{ar:'روبية باكستانية',en:'Pakistani Rupee',d:0}, IDR:{ar:'روبية إندونيسية',en:'Indonesian Rupiah',d:0},
-  MYR:{ar:'رينغيت ماليزي',en:'Malaysian Ringgit',d:2}, NGN:{ar:'نيرة نيجيرية',en:'Nigerian Naira',d:0},
-  ZAR:{ar:'راند جنوب أفريقي',en:'South African Rand',d:2}
+  AED:{ar:"درهم إماراتي",en:"UAE Dirham",d:2},
+  AFN:{ar:"أفغاني",en:"Afghan Afghani",d:0},
+  ALL:{ar:"ليك ألباني",en:"Albanian Lek",d:0},
+  AMD:{ar:"درام أرميني",en:"Armenian Dram",d:0},
+  ANG:{ar:"غيلدر أنتيلي",en:"Antillean Guilder",d:2},
+  AOA:{ar:"كوانزا أنغولي",en:"Angolan Kwanza",d:0},
+  ARS:{ar:"بيزو أرجنتيني",en:"Argentine Peso",d:2},
+  AUD:{ar:"دولار أسترالي",en:"Australian Dollar",d:2},
+  AWG:{ar:"فلورين أروبي",en:"Aruban Florin",d:2},
+  AZN:{ar:"مانات أذربيجاني",en:"Azerbaijani Manat",d:2},
+  BAM:{ar:"مارك بوسني",en:"Bosnian Mark",d:2},
+  BBD:{ar:"دولار بربادوسي",en:"Barbadian Dollar",d:2},
+  BDT:{ar:"تاكا بنغلاديشي",en:"Bangladeshi Taka",d:0},
+  BGN:{ar:"ليف بلغاري",en:"Bulgarian Lev",d:2},
+  BHD:{ar:"دينار بحريني",en:"Bahraini Dinar",d:3},
+  BIF:{ar:"فرنك بوروندي",en:"Burundian Franc",d:0},
+  BMD:{ar:"دولار برمودي",en:"Bermudian Dollar",d:2},
+  BND:{ar:"دولار بروناي",en:"Brunei Dollar",d:2},
+  BOB:{ar:"بوليفيانو بوليفي",en:"Bolivian Boliviano",d:2},
+  BRL:{ar:"ريال برازيلي",en:"Brazilian Real",d:2},
+  BSD:{ar:"دولار باهامي",en:"Bahamian Dollar",d:2},
+  BTN:{ar:"نغولترم بوتاني",en:"Bhutanese Ngultrum",d:0},
+  BWP:{ar:"بولا بوتسواني",en:"Botswana Pula",d:2},
+  BYN:{ar:"روبل بيلاروسي",en:"Belarusian Ruble",d:2},
+  BZD:{ar:"دولار بليزي",en:"Belize Dollar",d:2},
+  CAD:{ar:"دولار كندي",en:"Canadian Dollar",d:2},
+  CDF:{ar:"فرنك كونغولي",en:"Congolese Franc",d:0},
+  CHF:{ar:"فرنك سويسري",en:"Swiss Franc",d:2},
+  CLF:{ar:"وحدة حساب تشيلي",en:"Chilean Unit of Account",d:4},
+  CLP:{ar:"بيزو تشيلي",en:"Chilean Peso",d:0},
+  CNH:{ar:"يوان خارجي (هونغ كونغ)",en:"Offshore Yuan",d:2},
+  CNY:{ar:"يوان صيني",en:"Chinese Yuan",d:2},
+  COP:{ar:"بيزو كولومبي",en:"Colombian Peso",d:0},
+  CRC:{ar:"كولون كوستاريكي",en:"Costa Rican Colón",d:0},
+  CUP:{ar:"بيزو كوبي",en:"Cuban Peso",d:2},
+  CVE:{ar:"إسكودو كابو فيردي",en:"Cape Verdean Escudo",d:2},
+  CZK:{ar:"كرونة تشيكية",en:"Czech Koruna",d:2},
+  DJF:{ar:"فرنك جيبوتي",en:"Djiboutian Franc",d:0},
+  DKK:{ar:"كرونة دنماركية",en:"Danish Krone",d:2},
+  DOP:{ar:"بيزو دومنيكاني",en:"Dominican Peso",d:2},
+  DZD:{ar:"دينار جزائري",en:"Algerian Dinar",d:0},
+  EGP:{ar:"جنيه مصري",en:"Egyptian Pound",d:0},
+  ERN:{ar:"ناكفا إريتري",en:"Eritrean Nakfa",d:2},
+  ETB:{ar:"بير إثيوبي",en:"Ethiopian Birr",d:0},
+  EUR:{ar:"يورو",en:"Euro",d:2},
+  FJD:{ar:"دولار فيجي",en:"Fijian Dollar",d:2},
+  FKP:{ar:"جنيه جزر فوكلاند",en:"Falkland Islands Pound",d:2},
+  FOK:{ar:"كرونة فاروية",en:"Faroese Króna",d:2},
+  GBP:{ar:"جنيه إسترليني",en:"British Pound",d:2},
+  GEL:{ar:"لاري جورجي",en:"Georgian Lari",d:2},
+  GGP:{ar:"جنيه غيرنسي",en:"Guernsey Pound",d:2},
+  GHS:{ar:"سيدي غاني",en:"Ghanaian Cedi",d:2},
+  GIP:{ar:"جنيه جبل طارق",en:"Gibraltar Pound",d:2},
+  GMD:{ar:"دالاسي غامبي",en:"Gambian Dalasi",d:2},
+  GNF:{ar:"فرنك غيني",en:"Guinean Franc",d:0},
+  GTQ:{ar:"كتزال غواتيمالي",en:"Guatemalan Quetzal",d:2},
+  GYD:{ar:"دولار غياني",en:"Guyanese Dollar",d:2},
+  HKD:{ar:"دولار هونغ كونغ",en:"Hong Kong Dollar",d:2},
+  HNL:{ar:"لمبيرة هندوراسية",en:"Honduran Lempira",d:2},
+  HRK:{ar:"كونا كرواتية",en:"Croatian Kuna",d:2},
+  HTG:{ar:"غورد هايتي",en:"Haitian Gourde",d:2},
+  HUF:{ar:"فورنت هنغاري",en:"Hungarian Forint",d:0},
+  IDR:{ar:"روبية إندونيسية",en:"Indonesian Rupiah",d:0},
+  ILS:{ar:"شيكل",en:"Israeli Shekel",d:2},
+  IMP:{ar:"جنيه مانكس",en:"Manx Pound",d:2},
+  INR:{ar:"روبية هندية",en:"Indian Rupee",d:0},
+  IQD:{ar:"دينار عراقي",en:"Iraqi Dinar",d:0},
+  IRR:{ar:"ريال إيراني",en:"Iranian Rial",d:0},
+  ISK:{ar:"كرونة آيسلندية",en:"Icelandic Króna",d:0},
+  JEP:{ar:"جنيه جيرزي",en:"Jersey Pound",d:2},
+  JMD:{ar:"دولار جامايكي",en:"Jamaican Dollar",d:2},
+  JOD:{ar:"دينار أردني",en:"Jordanian Dinar",d:3},
+  JPY:{ar:"ين ياباني",en:"Japanese Yen",d:0},
+  KES:{ar:"شلن كيني",en:"Kenyan Shilling",d:2},
+  KGS:{ar:"سوم قيرغيزي",en:"Kyrgyzstani Som",d:2},
+  KHR:{ar:"رييل كمبودي",en:"Cambodian Riel",d:0},
+  KID:{ar:"دولار كيريباتي",en:"Kiribati Dollar",d:2},
+  KMF:{ar:"فرنك قمري",en:"Comorian Franc",d:0},
+  KRW:{ar:"وون كوري جنوبي",en:"South Korean Won",d:0},
+  KWD:{ar:"دينار كويتي",en:"Kuwaiti Dinar",d:3},
+  KYD:{ar:"دولار كايماني",en:"Cayman Islands Dollar",d:2},
+  KZT:{ar:"تنغي كازاخي",en:"Kazakhstani Tenge",d:2},
+  LAK:{ar:"كيب لاوسي",en:"Lao Kip",d:0},
+  LBP:{ar:"ليرة لبنانية",en:"Lebanese Pound",d:0},
+  LKR:{ar:"روبية سريلانكية",en:"Sri Lankan Rupee",d:0},
+  LRD:{ar:"دولار ليبيري",en:"Liberian Dollar",d:2},
+  LSL:{ar:"لوتي ليسوتو",en:"Lesotho Loti",d:2},
+  LYD:{ar:"دينار ليبي",en:"Libyan Dinar",d:3},
+  MAD:{ar:"درهم مغربي",en:"Moroccan Dirham",d:2},
+  MDL:{ar:"ليو مولدوفي",en:"Moldovan Leu",d:2},
+  MGA:{ar:"أرياري ملغاشي",en:"Malagasy Ariary",d:0},
+  MKD:{ar:"دينار مقدوني",en:"Macedonian Denar",d:2},
+  MMK:{ar:"كيات ميانمار",en:"Myanmar Kyat",d:0},
+  MNT:{ar:"توغروغ منغولي",en:"Mongolian Tögrög",d:0},
+  MOP:{ar:"باتاكا ماكاو",en:"Macanese Pataca",d:2},
+  MRU:{ar:"أوقية موريتانية",en:"Mauritanian Ouguiya",d:2},
+  MUR:{ar:"روبية موريشيوسية",en:"Mauritian Rupee",d:0},
+  MVR:{ar:"روفيا مالديفية",en:"Maldivian Rufiyaa",d:2},
+  MWK:{ar:"كواشا مالاوي",en:"Malawian Kwacha",d:2},
+  MXN:{ar:"بيزو مكسيكي",en:"Mexican Peso",d:2},
+  MYR:{ar:"رينغيت ماليزي",en:"Malaysian Ringgit",d:2},
+  MZN:{ar:"متكال موزمبيقي",en:"Mozambican Metical",d:2},
+  NAD:{ar:"دولار ناميبي",en:"Namibian Dollar",d:2},
+  NGN:{ar:"نيرة نيجيرية",en:"Nigerian Naira",d:0},
+  NIO:{ar:"كوردوبا نيكاراغوي",en:"Nicaraguan Córdoba",d:2},
+  NOK:{ar:"كرونة نرويجية",en:"Norwegian Krone",d:2},
+  NPR:{ar:"روبية نيبالية",en:"Nepalese Rupee",d:0},
+  NZD:{ar:"دولار نيوزيلندي",en:"New Zealand Dollar",d:2},
+  OMR:{ar:"ريال عماني",en:"Omani Rial",d:3},
+  PAB:{ar:"بالبوا بنمي",en:"Panamanian Balboa",d:2},
+  PEN:{ar:"سول بيروفي",en:"Peruvian Sol",d:2},
+  PGK:{ar:"كينا بابوا غينيا",en:"Papua New Guinean Kina",d:2},
+  PHP:{ar:"بيزو فلبيني",en:"Philippine Peso",d:2},
+  PKR:{ar:"روبية باكستانية",en:"Pakistani Rupee",d:0},
+  PLN:{ar:"زلوتي بولندي",en:"Polish Złoty",d:2},
+  PYG:{ar:"غواراني باراغوي",en:"Paraguayan Guaraní",d:0},
+  QAR:{ar:"ريال قطري",en:"Qatari Riyal",d:2},
+  RON:{ar:"ليو روماني",en:"Romanian Leu",d:2},
+  RSD:{ar:"دينار صربي",en:"Serbian Dinar",d:2},
+  RUB:{ar:"روبل روسي",en:"Russian Ruble",d:2},
+  RWF:{ar:"فرنك رواندي",en:"Rwandan Franc",d:0},
+  SAR:{ar:"ريال سعودي",en:"Saudi Riyal",d:2},
+  SBD:{ar:"دولار جزر سليمان",en:"Solomon Islands Dollar",d:2},
+  SCR:{ar:"روبية سيشيلية",en:"Seychellois Rupee",d:2},
+  SDG:{ar:"جنيه سوداني",en:"Sudanese Pound",d:0},
+  SEK:{ar:"كرونة سويدية",en:"Swedish Krona",d:2},
+  SGD:{ar:"دولار سنغافوري",en:"Singapore Dollar",d:2},
+  SHP:{ar:"جنيه سانت هيلانة",en:"Saint Helena Pound",d:2},
+  SLE:{ar:"ليون سيراليوني",en:"Sierra Leonean Leone",d:2},
+  SLL:{ar:"ليون سيراليوني (قديم)",en:"Sierra Leonean Leone (old)",d:0},
+  SOS:{ar:"شلن صومالي",en:"Somali Shilling",d:0},
+  SRD:{ar:"دولار سورينامي",en:"Surinamese Dollar",d:2},
+  SSP:{ar:"جنيه جنوب السودان",en:"South Sudanese Pound",d:2},
+  STN:{ar:"دوبرا ساو تومي",en:"São Tomé Dobra",d:2},
+  SYP:{ar:"ليرة سورية",en:"Syrian Pound",d:0},
+  SZL:{ar:"ليلانغيني إسواتيني",en:"Eswatini Lilangeni",d:2},
+  THB:{ar:"بات تايلاندي",en:"Thai Baht",d:2},
+  TJS:{ar:"سوموني طاجيكي",en:"Tajikistani Somoni",d:2},
+  TMT:{ar:"مانات تركماني",en:"Turkmenistani Manat",d:2},
+  TND:{ar:"دينار تونسي",en:"Tunisian Dinar",d:3},
+  TOP:{ar:"بانغا تونغا",en:"Tongan Paʻanga",d:2},
+  TRY:{ar:"ليرة تركية",en:"Turkish Lira",d:2},
+  TTD:{ar:"دولار ترينيدادي",en:"Trinidad & Tobago Dollar",d:2},
+  TVD:{ar:"دولار توفالو",en:"Tuvaluan Dollar",d:2},
+  TWD:{ar:"دولار تايواني",en:"New Taiwan Dollar",d:2},
+  TZS:{ar:"شلن تنزاني",en:"Tanzanian Shilling",d:0},
+  UAH:{ar:"هريفنيا أوكرانية",en:"Ukrainian Hryvnia",d:2},
+  UGX:{ar:"شلن أوغندي",en:"Ugandan Shilling",d:0},
+  USD:{ar:"دولار أمريكي",en:"US Dollar",d:2},
+  UYU:{ar:"بيزو أوروغوياني",en:"Uruguayan Peso",d:2},
+  UZS:{ar:"سوم أوزبكي",en:"Uzbekistani Som",d:0},
+  VES:{ar:"بوليفار فنزويلي",en:"Venezuelan Bolívar",d:2},
+  VND:{ar:"دونغ فيتنامي",en:"Vietnamese Đồng",d:0},
+  VUV:{ar:"فاتو فانواتو",en:"Vanuatu Vatu",d:0},
+  WST:{ar:"تالا ساموا",en:"Samoan Tālā",d:2},
+  XAF:{ar:"فرنك وسط أفريقيا",en:"Central African CFA Franc",d:0},
+  XCD:{ar:"دولار شرق الكاريبي",en:"East Caribbean Dollar",d:2},
+  XCG:{ar:"غيلدر كاريبي",en:"Caribbean Guilder",d:2},
+  XDR:{ar:"حقوق السحب الخاصة",en:"IMF Special Drawing Rights",d:4},
+  XOF:{ar:"فرنك غرب أفريقيا",en:"West African CFA Franc",d:0},
+  XPF:{ar:"فرنك المحيط الهادئ",en:"CFP Franc",d:0},
+  YER:{ar:"ريال يمني",en:"Yemeni Rial",d:0},
+  ZAR:{ar:"راند جنوب أفريقي",en:"South African Rand",d:2},
+  ZMW:{ar:"كواشا زامبي",en:"Zambian Kwacha",d:2},
+  ZWG:{ar:"دولار زيمبابوي (ذهب)",en:"Zimbabwe Gold",d:2},
+  ZWL:{ar:"دولار زيمبابوي (قديم)",en:"Zimbabwean Dollar (old)",d:2}
 };
 var CURKEYS = Object.keys(CUR);
 var RIDX = {}; CURKEYS.forEach(function(c,i){ RIDX[c] = i; });
 
-var K_GULF = [24,21,18], K_EU = [24,18,14], K_ASIA = [24,22,18];
+var REGIONS = [
+  {k:"gulf",ar:"الخليج",en:"Gulf"},
+  {k:"sham",ar:"الشام",en:"Levant"},
+  {k:"nafrica",ar:"شمال أفريقيا",en:"North Africa"},
+  {k:"europe",ar:"أوروبا",en:"Europe"},
+  {k:"asia",ar:"آسيا",en:"Asia"},
+  {k:"americas",ar:"الأمريكيتين",en:"Americas"},
+  {k:"africa",ar:"أفريقيا",en:"Africa"},
+  {k:"oceania",ar:"أوقيانوسيا",en:"Oceania"}
+];
 
 var COUNTRIES = [
-  {c:'EG',ar:'مصر',en:'Egypt',cur:'EGP',flag:'🇪🇬',k:K_GULF,mk:21,tz:'Africa/Cairo',
-   units:[{ar:'جنيه دهب',en:'Gold pound',g:8,k:21},{ar:'نصف جنيه',en:'Half pound',g:4,k:21},{ar:'ربع جنيه',en:'Quarter pound',g:2,k:21}]},
-  {c:'SA',ar:'السعودية',en:'Saudi Arabia',cur:'SAR',flag:'🇸🇦',k:K_GULF,mk:21,tz:'Asia/Riyadh'},
-  {c:'AE',ar:'الإمارات',en:'UAE',cur:'AED',flag:'🇦🇪',k:K_GULF,mk:21,tz:'Asia/Dubai'},
-  {c:'KW',ar:'الكويت',en:'Kuwait',cur:'KWD',flag:'🇰🇼',k:K_GULF,mk:21,tz:'Asia/Kuwait'},
-  {c:'QA',ar:'قطر',en:'Qatar',cur:'QAR',flag:'🇶🇦',k:K_GULF,mk:21,tz:'Asia/Qatar'},
-  {c:'BH',ar:'البحرين',en:'Bahrain',cur:'BHD',flag:'🇧🇭',k:K_GULF,mk:21,tz:'Asia/Bahrain'},
-  {c:'OM',ar:'عمان',en:'Oman',cur:'OMR',flag:'🇴🇲',k:K_GULF,mk:21,tz:'Asia/Muscat'},
-  {c:'JO',ar:'الأردن',en:'Jordan',cur:'JOD',flag:'🇯🇴',k:K_GULF,mk:21,tz:'Asia/Amman'},
-  {c:'LB',ar:'لبنان',en:'Lebanon',cur:'LBP',flag:'🇱🇧',k:K_GULF,mk:21,tz:'Asia/Beirut',
-   units:[{ar:'ليرة ذهبية',en:'Gold lira',g:8,k:21}]},
-  {c:'LY',ar:'ليبيا',en:'Libya',cur:'LYD',flag:'🇱🇾',k:K_GULF,mk:21,tz:'Africa/Tripoli'},
-  {c:'TN',ar:'تونس',en:'Tunisia',cur:'TND',flag:'🇹🇳',k:K_GULF,mk:21,tz:'Africa/Tunis'},
-  {c:'DZ',ar:'الجزائر',en:'Algeria',cur:'DZD',flag:'🇩🇿',k:K_GULF,mk:21,tz:'Africa/Algiers'},
-  {c:'MA',ar:'المغرب',en:'Morocco',cur:'MAD',flag:'🇲🇦',k:K_GULF,mk:21,tz:'Africa/Casablanca'},
-  {c:'SD',ar:'السودان',en:'Sudan',cur:'SDG',flag:'🇸🇩',k:K_GULF,mk:21,tz:'Africa/Khartoum',
-   units:[{ar:'جنيه دهب',en:'Gold pound',g:8,k:21}]},
-  {c:'IQ',ar:'العراق',en:'Iraq',cur:'IQD',flag:'🇮🇶',k:K_GULF,mk:21,tz:'Asia/Baghdad'},
-  {c:'TR',ar:'تركيا',en:'Turkey',cur:'TRY',flag:'🇹🇷',k:K_ASIA,mk:22,tz:'Europe/Istanbul',
-   units:[{ar:'ربع ليرة',en:'Quarter lira',g:1.75,k:22},{ar:'ليرة كاملة',en:'Full lira',g:7.216,k:22}]},
-  {c:'US',ar:'أمريكا',en:'United States',cur:'USD',flag:'🇺🇸',k:K_EU,mk:18,tz:'America/New_York',
-   units:[{ar:'إيجل أونصة',en:'1 oz Eagle',oz:1},{ar:'نصف إيجل',en:'Half Eagle',oz:.5}]},
-  {c:'GB',ar:'بريطانيا',en:'United Kingdom',cur:'GBP',flag:'🇬🇧',k:K_EU,mk:18,tz:'Europe/London',
-   units:[{ar:'سوفرين',en:'Sovereign',g:7.322,k:22},{ar:'نصف سوفرين',en:'Half sovereign',g:3.661,k:22}]},
-  {c:'DE',ar:'ألمانيا',en:'Germany',cur:'EUR',flag:'🇩🇪',k:K_EU,mk:18,tz:'Europe/Berlin'},
-  {c:'FR',ar:'فرنسا',en:'France',cur:'EUR',flag:'🇫🇷',k:K_EU,mk:18,tz:'Europe/Paris'},
-  {c:'IT',ar:'إيطاليا',en:'Italy',cur:'EUR',flag:'🇮🇹',k:K_EU,mk:18,tz:'Europe/Rome'},
-  {c:'ES',ar:'إسبانيا',en:'Spain',cur:'EUR',flag:'🇪🇸',k:K_EU,mk:18,tz:'Europe/Madrid'},
-  {c:'CA',ar:'كندا',en:'Canada',cur:'CAD',flag:'🇨🇦',k:K_EU,mk:18,tz:'America/Toronto',
-   units:[{ar:'مابل ليف أونصة',en:'1 oz Maple Leaf',oz:1}]},
-  {c:'AU',ar:'أستراليا',en:'Australia',cur:'AUD',flag:'🇦🇺',k:K_EU,mk:18,tz:'Australia/Sydney',
-   units:[{ar:'ناجت أونصة',en:'1 oz Nugget',oz:1}]},
-  {c:'IN',ar:'الهند',en:'India',cur:'INR',flag:'🇮🇳',k:K_ASIA,mk:22,tz:'Asia/Kolkata',
-   units:[{ar:'تولة',en:'Tola',g:11.6638,k:22},{ar:'سوفرين',en:'Sovereign',g:7.322,k:22}]},
-  {c:'PK',ar:'باكستان',en:'Pakistan',cur:'PKR',flag:'🇵🇰',k:K_ASIA,mk:22,tz:'Asia/Karachi',
-   units:[{ar:'تولة',en:'Tola',g:11.6638,k:22}]},
-  {c:'ID',ar:'إندونيسيا',en:'Indonesia',cur:'IDR',flag:'🇮🇩',k:K_ASIA,mk:22,tz:'Asia/Jakarta',
-   units:[{ar:'دينار ذهب',en:'Gold dinar',g:4.25,k:22}]},
-  {c:'MY',ar:'ماليزيا',en:'Malaysia',cur:'MYR',flag:'🇲🇾',k:K_ASIA,mk:22,tz:'Asia/Kuala_Lumpur',
-   units:[{ar:'دينار ذهب',en:'Gold dinar',g:4.25,k:22}]},
-  {c:'NG',ar:'نيجيريا',en:'Nigeria',cur:'NGN',flag:'🇳🇬',k:K_ASIA,mk:22,tz:'Africa/Lagos'},
-  {c:'ZA',ar:'جنوب أفريقيا',en:'South Africa',cur:'ZAR',flag:'🇿🇦',k:K_ASIA,mk:22,tz:'Africa/Johannesburg',
-   units:[{ar:'كروجراند',en:'Krugerrand',oz:1}]}
+  {c:"SA",ar:"السعودية",en:"Saudi Arabia",cur:"SAR",rg:"gulf",k:[24,22,21,18],mk:22,kd:1,tz:"Asia/Riyadh"},
+  {c:"AE",ar:"الإمارات",en:"United Arab Emirates",cur:"AED",rg:"gulf",k:[24,22,21,18],mk:22,kd:1,tz:"Asia/Dubai"},
+  {c:"KW",ar:"الكويت",en:"Kuwait",cur:"KWD",rg:"gulf",k:[24,22,21,18],mk:22,kd:1,tz:"Asia/Kuwait"},
+  {c:"QA",ar:"قطر",en:"Qatar",cur:"QAR",rg:"gulf",k:[24,22,21,18],mk:22,kd:1,tz:"Asia/Qatar"},
+  {c:"BH",ar:"البحرين",en:"Bahrain",cur:"BHD",rg:"gulf",k:[24,22,21,18],mk:22,kd:1,tz:"Asia/Bahrain"},
+  {c:"OM",ar:"عُمان",en:"Oman",cur:"OMR",rg:"gulf",k:[24,22,21,18],mk:22,kd:1,tz:"Asia/Muscat"},
+  {c:"YE",ar:"اليمن",en:"Yemen",cur:"YER",rg:"gulf",k:[24,22,21,18],mk:22,kd:1,tz:"Asia/Aden"},
+  {c:"IQ",ar:"العراق",en:"Iraq",cur:"IQD",rg:"gulf",k:[24,22,21,18],mk:22,kd:1,tz:"Asia/Baghdad"},
+  {c:"JO",ar:"الأردن",en:"Jordan",cur:"JOD",rg:"sham",k:[24,21,18],mk:21,kd:1,tz:"Asia/Amman"},
+  {c:"LB",ar:"لبنان",en:"Lebanon",cur:"LBP",rg:"sham",k:[24,21,18],mk:21,kd:1,tz:"Asia/Beirut",units:[{ar:"ليرة ذهبية",en:"Gold lira",g:8,k:21}]},
+  {c:"SY",ar:"سوريا",en:"Syria",cur:"SYP",rg:"sham",k:[24,21,18],mk:21,kd:1,tz:"Asia/Damascus"},
+  {c:"PS",ar:"فلسطين",en:"Palestine",cur:"ILS",rg:"sham",k:[24,21,18],mk:21,kd:1,tz:"Asia/Hebron"},
+  {c:"EG",ar:"مصر",en:"Egypt",cur:"EGP",rg:"nafrica",k:[24,21,18],mk:21,kd:1,tz:"Africa/Cairo",units:[{ar:"جنيه دهب",en:"Gold pound",g:8,k:21},{ar:"نصف جنيه",en:"Half pound",g:4,k:21},{ar:"ربع جنيه",en:"Quarter pound",g:2,k:21}]},
+  {c:"LY",ar:"ليبيا",en:"Libya",cur:"LYD",rg:"nafrica",k:[24,21,18],mk:21,kd:1,tz:"Africa/Tripoli"},
+  {c:"TN",ar:"تونس",en:"Tunisia",cur:"TND",rg:"nafrica",k:[24,21,18],mk:21,kd:1,tz:"Africa/Tunis"},
+  {c:"DZ",ar:"الجزائر",en:"Algeria",cur:"DZD",rg:"nafrica",k:[24,21,18],mk:21,kd:1,tz:"Africa/Algiers"},
+  {c:"MA",ar:"المغرب",en:"Morocco",cur:"MAD",rg:"nafrica",k:[24,21,18],mk:21,kd:1,tz:"Africa/Casablanca"},
+  {c:"SD",ar:"السودان",en:"Sudan",cur:"SDG",rg:"nafrica",k:[24,21,18],mk:21,kd:1,tz:"Africa/Khartoum",units:[{ar:"جنيه دهب",en:"Gold pound",g:8,k:21}]},
+  {c:"MR",ar:"موريتانيا",en:"Mauritania",cur:"MRU",rg:"nafrica",k:[24,21,18],mk:21,kd:1,tz:"Africa/Nouakchott"},
+  {c:"EH",ar:"الصحراء الغربية",en:"Western Sahara",cur:"MAD",rg:"nafrica",k:[24,21,18],mk:21,kd:0,tz:"Africa/El_Aaiun"},
+  {c:"GB",ar:"بريطانيا",en:"United Kingdom",cur:"GBP",rg:"europe",k:[24,22,18,9],mk:22,kd:1,tz:"Europe/London",units:[{ar:"سوفرين",en:"Sovereign",g:7.322,k:22},{ar:"نصف سوفرين",en:"Half sovereign",g:3.661,k:22}]},
+  {c:"IE",ar:"أيرلندا",en:"Ireland",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Dublin"},
+  {c:"FR",ar:"فرنسا",en:"France",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Paris"},
+  {c:"DE",ar:"ألمانيا",en:"Germany",cur:"EUR",rg:"europe",k:[24,18,14,8],mk:18,kd:1,tz:"Europe/Berlin"},
+  {c:"IT",ar:"إيطاليا",en:"Italy",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Rome"},
+  {c:"ES",ar:"إسبانيا",en:"Spain",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Madrid"},
+  {c:"PT",ar:"البرتغال",en:"Portugal",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Lisbon"},
+  {c:"NL",ar:"هولندا",en:"Netherlands",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Amsterdam"},
+  {c:"BE",ar:"بلجيكا",en:"Belgium",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Brussels"},
+  {c:"LU",ar:"لوكسمبورغ",en:"Luxembourg",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Luxembourg"},
+  {c:"CH",ar:"سويسرا",en:"Switzerland",cur:"CHF",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Zurich"},
+  {c:"AT",ar:"النمسا",en:"Austria",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Vienna"},
+  {c:"SE",ar:"السويد",en:"Sweden",cur:"SEK",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Stockholm"},
+  {c:"NO",ar:"النرويج",en:"Norway",cur:"NOK",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Oslo"},
+  {c:"DK",ar:"الدنمارك",en:"Denmark",cur:"DKK",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Copenhagen"},
+  {c:"FI",ar:"فنلندا",en:"Finland",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Helsinki"},
+  {c:"IS",ar:"آيسلندا",en:"Iceland",cur:"ISK",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Atlantic/Reykjavik"},
+  {c:"PL",ar:"بولندا",en:"Poland",cur:"PLN",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Warsaw"},
+  {c:"CZ",ar:"التشيك",en:"Czechia",cur:"CZK",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Prague"},
+  {c:"SK",ar:"سلوفاكيا",en:"Slovakia",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Bratislava"},
+  {c:"HU",ar:"المجر",en:"Hungary",cur:"HUF",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Budapest"},
+  {c:"RO",ar:"رومانيا",en:"Romania",cur:"RON",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Bucharest"},
+  {c:"BG",ar:"بلغاريا",en:"Bulgaria",cur:"BGN",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Sofia"},
+  {c:"GR",ar:"اليونان",en:"Greece",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Athens"},
+  {c:"HR",ar:"كرواتيا",en:"Croatia",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Zagreb"},
+  {c:"SI",ar:"سلوفينيا",en:"Slovenia",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Ljubljana"},
+  {c:"RS",ar:"صربيا",en:"Serbia",cur:"RSD",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Belgrade"},
+  {c:"BA",ar:"البوسنة والهرسك",en:"Bosnia and Herzegovina",cur:"BAM",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Sarajevo"},
+  {c:"ME",ar:"الجبل الأسود",en:"Montenegro",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Podgorica"},
+  {c:"MK",ar:"مقدونيا الشمالية",en:"North Macedonia",cur:"MKD",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Skopje"},
+  {c:"AL",ar:"ألبانيا",en:"Albania",cur:"ALL",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Tirane"},
+  {c:"EE",ar:"إستونيا",en:"Estonia",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Tallinn"},
+  {c:"LV",ar:"لاتفيا",en:"Latvia",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Riga"},
+  {c:"LT",ar:"ليتوانيا",en:"Lithuania",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Vilnius"},
+  {c:"UA",ar:"أوكرانيا",en:"Ukraine",cur:"UAH",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Kyiv"},
+  {c:"BY",ar:"بيلاروسيا",en:"Belarus",cur:"BYN",rg:"europe",k:[24,21,18],mk:21,kd:0,tz:"Europe/Minsk"},
+  {c:"MD",ar:"مولدوفا",en:"Moldova",cur:"MDL",rg:"europe",k:[24,21,18],mk:21,kd:0,tz:"Europe/Chisinau"},
+  {c:"RU",ar:"روسيا",en:"Russia",cur:"RUB",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Moscow"},
+  {c:"MT",ar:"مالطا",en:"Malta",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Europe/Malta"},
+  {c:"CY",ar:"قبرص",en:"Cyprus",cur:"EUR",rg:"europe",k:[24,18,14],mk:18,kd:1,tz:"Asia/Nicosia"},
+  {c:"GI",ar:"جبل طارق",en:"Gibraltar",cur:"GIP",rg:"europe",k:[24,21,18],mk:21,kd:0,tz:"Europe/Gibraltar"},
+  {c:"AD",ar:"أندورا",en:"Andorra",cur:"EUR",rg:"europe",k:[24,21,18],mk:21,kd:0,tz:"Europe/Andorra"},
+  {c:"MC",ar:"موناكو",en:"Monaco",cur:"EUR",rg:"europe",k:[24,21,18],mk:21,kd:0,tz:"Europe/Monaco"},
+  {c:"SM",ar:"سان مارينو",en:"San Marino",cur:"EUR",rg:"europe",k:[24,21,18],mk:21,kd:0,tz:"Europe/San_Marino"},
+  {c:"VA",ar:"الفاتيكان",en:"Vatican City",cur:"EUR",rg:"europe",k:[24,21,18],mk:21,kd:0,tz:"Europe/Vatican"},
+  {c:"LI",ar:"ليختنشتاين",en:"Liechtenstein",cur:"CHF",rg:"europe",k:[24,21,18],mk:21,kd:0,tz:"Europe/Vaduz"},
+  {c:"FO",ar:"جزر فارو",en:"Faroe Islands",cur:"FOK",rg:"europe",k:[24,21,18],mk:21,kd:0,tz:"Atlantic/Faroe"},
+  {c:"IM",ar:"جزيرة مان",en:"Isle of Man",cur:"IMP",rg:"europe",k:[24,21,18],mk:21,kd:0,tz:"Europe/Isle_of_Man"},
+  {c:"JE",ar:"جيرزي",en:"Jersey",cur:"JEP",rg:"europe",k:[24,21,18],mk:21,kd:0,tz:"Europe/Jersey"},
+  {c:"GG",ar:"غيرنسي",en:"Guernsey",cur:"GGP",rg:"europe",k:[24,21,18],mk:21,kd:0,tz:"Europe/Guernsey"},
+  {c:"TR",ar:"تركيا",en:"Turkey",cur:"TRY",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Europe/Istanbul",units:[{ar:"ربع ليرة",en:"Quarter lira",g:1.75,k:22},{ar:"ليرة كاملة",en:"Full lira",g:7.216,k:22}]},
+  {c:"IR",ar:"إيران",en:"Iran",cur:"IRR",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Tehran",units:[{ar:"مثقال",en:"Mithqal",g:4.6083,k:24}]},
+  {c:"AF",ar:"أفغانستان",en:"Afghanistan",cur:"AFN",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Kabul"},
+  {c:"PK",ar:"باكستان",en:"Pakistan",cur:"PKR",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Karachi",units:[{ar:"تولة",en:"Tola",g:11.6638,k:22}]},
+  {c:"IN",ar:"الهند",en:"India",cur:"INR",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Kolkata",units:[{ar:"تولة",en:"Tola",g:11.6638,k:22},{ar:"سوفرين",en:"Sovereign",g:7.322,k:22}]},
+  {c:"BD",ar:"بنغلاديش",en:"Bangladesh",cur:"BDT",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Dhaka",units:[{ar:"تولة",en:"Tola",g:11.6638,k:22}]},
+  {c:"LK",ar:"سريلانكا",en:"Sri Lanka",cur:"LKR",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Colombo"},
+  {c:"NP",ar:"نيبال",en:"Nepal",cur:"NPR",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Kathmandu",units:[{ar:"تولة",en:"Tola",g:11.6638,k:22}]},
+  {c:"BT",ar:"بوتان",en:"Bhutan",cur:"BTN",rg:"asia",k:[24,21,18],mk:21,kd:0,tz:"Asia/Thimphu"},
+  {c:"MV",ar:"المالديف",en:"Maldives",cur:"MVR",rg:"asia",k:[24,21,18],mk:21,kd:0,tz:"Indian/Maldives"},
+  {c:"CN",ar:"الصين",en:"China",cur:"CNY",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Shanghai",units:[{ar:"باندا أونصة",en:"1 oz Panda",oz:1}]},
+  {c:"HK",ar:"هونغ كونغ",en:"Hong Kong",cur:"HKD",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Hong_Kong"},
+  {c:"MO",ar:"ماكاو",en:"Macau",cur:"MOP",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Macau"},
+  {c:"TW",ar:"تايوان",en:"Taiwan",cur:"TWD",rg:"asia",k:[24,18],mk:18,kd:1,tz:"Asia/Taipei"},
+  {c:"JP",ar:"اليابان",en:"Japan",cur:"JPY",rg:"asia",k:[24,18],mk:18,kd:1,tz:"Asia/Tokyo"},
+  {c:"KR",ar:"كوريا الجنوبية",en:"South Korea",cur:"KRW",rg:"asia",k:[24,18],mk:18,kd:1,tz:"Asia/Seoul"},
+  {c:"MN",ar:"منغوليا",en:"Mongolia",cur:"MNT",rg:"asia",k:[24,21,18],mk:21,kd:0,tz:"Asia/Ulaanbaatar"},
+  {c:"SG",ar:"سنغافورة",en:"Singapore",cur:"SGD",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Singapore"},
+  {c:"MY",ar:"ماليزيا",en:"Malaysia",cur:"MYR",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Kuala_Lumpur",units:[{ar:"دينار ذهب",en:"Gold dinar",g:4.25,k:22}]},
+  {c:"ID",ar:"إندونيسيا",en:"Indonesia",cur:"IDR",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Jakarta",units:[{ar:"دينار ذهب",en:"Gold dinar",g:4.25,k:22}]},
+  {c:"PH",ar:"الفلبين",en:"Philippines",cur:"PHP",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Manila"},
+  {c:"TH",ar:"تايلاند",en:"Thailand",cur:"THB",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Bangkok",units:[{ar:"บาททองคำ",en:"Gold baht",g:15.244,k:24}]},
+  {c:"VN",ar:"فيتنام",en:"Vietnam",cur:"VND",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Ho_Chi_Minh"},
+  {c:"KH",ar:"كمبوديا",en:"Cambodia",cur:"KHR",rg:"asia",k:[24,21,18],mk:21,kd:0,tz:"Asia/Phnom_Penh"},
+  {c:"LA",ar:"لاوس",en:"Laos",cur:"LAK",rg:"asia",k:[24,21,18],mk:21,kd:0,tz:"Asia/Vientiane"},
+  {c:"MM",ar:"ميانمار",en:"Myanmar",cur:"MMK",rg:"asia",k:[24,21,18],mk:21,kd:0,tz:"Asia/Yangon"},
+  {c:"BN",ar:"بروناي",en:"Brunei",cur:"BND",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Brunei"},
+  {c:"TL",ar:"تيمور الشرقية",en:"Timor-Leste",cur:"USD",rg:"asia",k:[24,21,18],mk:21,kd:0,tz:"Asia/Dili"},
+  {c:"KZ",ar:"كازاخستان",en:"Kazakhstan",cur:"KZT",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Almaty"},
+  {c:"UZ",ar:"أوزبكستان",en:"Uzbekistan",cur:"UZS",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Tashkent"},
+  {c:"KG",ar:"قيرغيزستان",en:"Kyrgyzstan",cur:"KGS",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Bishkek"},
+  {c:"TJ",ar:"طاجيكستان",en:"Tajikistan",cur:"TJS",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Dushanbe"},
+  {c:"TM",ar:"تركمانستان",en:"Turkmenistan",cur:"TMT",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Ashgabat"},
+  {c:"AZ",ar:"أذربيجان",en:"Azerbaijan",cur:"AZN",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Baku"},
+  {c:"GE",ar:"جورجيا",en:"Georgia",cur:"GEL",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Tbilisi"},
+  {c:"AM",ar:"أرمينيا",en:"Armenia",cur:"AMD",rg:"asia",k:[24,22,18],mk:22,kd:1,tz:"Asia/Yerevan"},
+  {c:"US",ar:"أمريكا",en:"United States",cur:"USD",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/New_York",units:[{ar:"إيجل أونصة",en:"1 oz Eagle",oz:1},{ar:"نصف إيجل",en:"Half Eagle",oz:0.5}]},
+  {c:"CA",ar:"كندا",en:"Canada",cur:"CAD",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Toronto",units:[{ar:"مابل ليف أونصة",en:"1 oz Maple Leaf",oz:1}]},
+  {c:"MX",ar:"المكسيك",en:"Mexico",cur:"MXN",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Mexico_City"},
+  {c:"GT",ar:"غواتيمالا",en:"Guatemala",cur:"GTQ",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Guatemala"},
+  {c:"BZ",ar:"بليز",en:"Belize",cur:"BZD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Belize"},
+  {c:"SV",ar:"السلفادور",en:"El Salvador",cur:"USD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/El_Salvador"},
+  {c:"HN",ar:"هندوراس",en:"Honduras",cur:"HNL",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Tegucigalpa"},
+  {c:"NI",ar:"نيكاراغوا",en:"Nicaragua",cur:"NIO",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Managua"},
+  {c:"CR",ar:"كوستاريكا",en:"Costa Rica",cur:"CRC",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Costa_Rica"},
+  {c:"PA",ar:"بنما",en:"Panama",cur:"PAB",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Panama"},
+  {c:"CU",ar:"كوبا",en:"Cuba",cur:"CUP",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Havana"},
+  {c:"DO",ar:"الدومينيكان",en:"Dominican Republic",cur:"DOP",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Santo_Domingo"},
+  {c:"HT",ar:"هايتي",en:"Haiti",cur:"HTG",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Port-au-Prince"},
+  {c:"JM",ar:"جامايكا",en:"Jamaica",cur:"JMD",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Jamaica"},
+  {c:"TT",ar:"ترينيداد وتوباغو",en:"Trinidad and Tobago",cur:"TTD",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Port_of_Spain"},
+  {c:"BS",ar:"الباهاما",en:"Bahamas",cur:"BSD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Nassau"},
+  {c:"BB",ar:"بربادوس",en:"Barbados",cur:"BBD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Barbados"},
+  {c:"GD",ar:"غرينادا",en:"Grenada",cur:"XCD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Grenada"},
+  {c:"LC",ar:"سانت لوسيا",en:"Saint Lucia",cur:"XCD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/St_Lucia"},
+  {c:"VC",ar:"سانت فينسنت",en:"Saint Vincent",cur:"XCD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/St_Vincent"},
+  {c:"AG",ar:"أنتيغوا وبربودا",en:"Antigua and Barbuda",cur:"XCD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Antigua"},
+  {c:"DM",ar:"دومينيكا",en:"Dominica",cur:"XCD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Dominica"},
+  {c:"KN",ar:"سانت كيتس ونيفيس",en:"Saint Kitts and Nevis",cur:"XCD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/St_Kitts"},
+  {c:"KY",ar:"جزر كايمان",en:"Cayman Islands",cur:"KYD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Cayman"},
+  {c:"BM",ar:"برمودا",en:"Bermuda",cur:"BMD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"Atlantic/Bermuda"},
+  {c:"TC",ar:"جزر توركس وكايكوس",en:"Turks and Caicos",cur:"USD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Grand_Turk"},
+  {c:"VG",ar:"جزر العذراء البريطانية",en:"British Virgin Islands",cur:"USD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Tortola"},
+  {c:"AI",ar:"أنغيلا",en:"Anguilla",cur:"XCD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Anguilla"},
+  {c:"MS",ar:"مونتسيرات",en:"Montserrat",cur:"XCD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Montserrat"},
+  {c:"AW",ar:"أروبا",en:"Aruba",cur:"AWG",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Aruba"},
+  {c:"CW",ar:"كوراساو",en:"Curaçao",cur:"XCG",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Curacao"},
+  {c:"SX",ar:"سينت مارتن",en:"Sint Maarten",cur:"ANG",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Lower_Princes"},
+  {c:"SR",ar:"سورينام",en:"Suriname",cur:"SRD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Paramaribo"},
+  {c:"GY",ar:"غيانا",en:"Guyana",cur:"GYD",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Guyana"},
+  {c:"VE",ar:"فنزويلا",en:"Venezuela",cur:"VES",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Caracas"},
+  {c:"CO",ar:"كولومبيا",en:"Colombia",cur:"COP",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Bogota"},
+  {c:"EC",ar:"الإكوادور",en:"Ecuador",cur:"USD",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Guayaquil"},
+  {c:"PE",ar:"بيرو",en:"Peru",cur:"PEN",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Lima"},
+  {c:"BO",ar:"بوليفيا",en:"Bolivia",cur:"BOB",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/La_Paz"},
+  {c:"BR",ar:"البرازيل",en:"Brazil",cur:"BRL",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Sao_Paulo"},
+  {c:"PY",ar:"باراغواي",en:"Paraguay",cur:"PYG",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"America/Asuncion"},
+  {c:"UY",ar:"أوروغواي",en:"Uruguay",cur:"UYU",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Montevideo"},
+  {c:"AR",ar:"الأرجنتين",en:"Argentina",cur:"ARS",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Argentina/Buenos_Aires"},
+  {c:"CL",ar:"تشيلي",en:"Chile",cur:"CLP",rg:"americas",k:[24,18,14],mk:18,kd:1,tz:"America/Santiago"},
+  {c:"FK",ar:"جزر فوكلاند",en:"Falkland Islands",cur:"FKP",rg:"americas",k:[24,21,18],mk:21,kd:0,tz:"Atlantic/Stanley"},
+  {c:"NG",ar:"نيجيريا",en:"Nigeria",cur:"NGN",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Lagos"},
+  {c:"GH",ar:"غانا",en:"Ghana",cur:"GHS",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Accra"},
+  {c:"KE",ar:"كينيا",en:"Kenya",cur:"KES",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Nairobi"},
+  {c:"TZ",ar:"تنزانيا",en:"Tanzania",cur:"TZS",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Dar_es_Salaam"},
+  {c:"UG",ar:"أوغندا",en:"Uganda",cur:"UGX",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Kampala"},
+  {c:"ET",ar:"إثيوبيا",en:"Ethiopia",cur:"ETB",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Addis_Ababa"},
+  {c:"ZA",ar:"جنوب أفريقيا",en:"South Africa",cur:"ZAR",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Johannesburg",units:[{ar:"كروجراند",en:"Krugerrand",oz:1}]},
+  {c:"ZW",ar:"زيمبابوي",en:"Zimbabwe",cur:"ZWG",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Harare"},
+  {c:"ZM",ar:"زامبيا",en:"Zambia",cur:"ZMW",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Lusaka"},
+  {c:"MW",ar:"مالاوي",en:"Malawi",cur:"MWK",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Blantyre"},
+  {c:"MZ",ar:"موزمبيق",en:"Mozambique",cur:"MZN",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Maputo"},
+  {c:"AO",ar:"أنغولا",en:"Angola",cur:"AOA",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Luanda"},
+  {c:"BW",ar:"بوتسوانا",en:"Botswana",cur:"BWP",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Gaborone"},
+  {c:"NA",ar:"ناميبيا",en:"Namibia",cur:"NAD",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Windhoek"},
+  {c:"LS",ar:"ليسوتو",en:"Lesotho",cur:"LSL",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Maseru"},
+  {c:"SZ",ar:"إسواتيني",en:"Eswatini",cur:"SZL",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Mbabane"},
+  {c:"MG",ar:"مدغشقر",en:"Madagascar",cur:"MGA",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Indian/Antananarivo"},
+  {c:"MU",ar:"موريشيوس",en:"Mauritius",cur:"MUR",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Indian/Mauritius"},
+  {c:"SC",ar:"سيشل",en:"Seychelles",cur:"SCR",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Indian/Mahe"},
+  {c:"KM",ar:"جزر القمر",en:"Comoros",cur:"KMF",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Indian/Comoro"},
+  {c:"DJ",ar:"جيبوتي",en:"Djibouti",cur:"DJF",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Djibouti"},
+  {c:"SO",ar:"الصومال",en:"Somalia",cur:"SOS",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Mogadishu"},
+  {c:"ER",ar:"إريتريا",en:"Eritrea",cur:"ERN",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Asmara"},
+  {c:"SS",ar:"جنوب السودان",en:"South Sudan",cur:"SSP",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Juba"},
+  {c:"CM",ar:"الكاميرون",en:"Cameroon",cur:"XAF",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Douala"},
+  {c:"GA",ar:"الغابون",en:"Gabon",cur:"XAF",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Libreville"},
+  {c:"CG",ar:"الكونغو",en:"Congo",cur:"XAF",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Brazzaville"},
+  {c:"CD",ar:"الكونغو الديمقراطية",en:"DR Congo",cur:"CDF",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Kinshasa"},
+  {c:"CF",ar:"أفريقيا الوسطى",en:"Central African Republic",cur:"XAF",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Bangui"},
+  {c:"TD",ar:"تشاد",en:"Chad",cur:"XAF",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Ndjamena"},
+  {c:"GQ",ar:"غينيا الاستوائية",en:"Equatorial Guinea",cur:"XAF",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Malabo"},
+  {c:"SN",ar:"السنغال",en:"Senegal",cur:"XOF",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Dakar"},
+  {c:"CI",ar:"كوت ديفوار",en:"Côte d'Ivoire",cur:"XOF",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Abidjan"},
+  {c:"ML",ar:"مالي",en:"Mali",cur:"XOF",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Bamako"},
+  {c:"BF",ar:"بوركينا فاسو",en:"Burkina Faso",cur:"XOF",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Ouagadougou"},
+  {c:"NE",ar:"النيجر",en:"Niger",cur:"XOF",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Niamey"},
+  {c:"TG",ar:"توغو",en:"Togo",cur:"XOF",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Lome"},
+  {c:"BJ",ar:"بنين",en:"Benin",cur:"XOF",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Porto-Novo"},
+  {c:"GW",ar:"غينيا بيساو",en:"Guinea-Bissau",cur:"XOF",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Bissau"},
+  {c:"GN",ar:"غينيا",en:"Guinea",cur:"GNF",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Conakry"},
+  {c:"SL",ar:"سيراليون",en:"Sierra Leone",cur:"SLE",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Freetown"},
+  {c:"LR",ar:"ليبيريا",en:"Liberia",cur:"LRD",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Monrovia"},
+  {c:"GM",ar:"غامبيا",en:"Gambia",cur:"GMD",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Banjul"},
+  {c:"CV",ar:"الرأس الأخضر",en:"Cape Verde",cur:"CVE",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Atlantic/Cape_Verde"},
+  {c:"ST",ar:"ساو تومي وبرينسيبي",en:"São Tomé and Príncipe",cur:"STN",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Sao_Tome"},
+  {c:"RW",ar:"رواندا",en:"Rwanda",cur:"RWF",rg:"africa",k:[24,22,18],mk:22,kd:1,tz:"Africa/Kigali"},
+  {c:"BI",ar:"بوروندي",en:"Burundi",cur:"BIF",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Africa/Bujumbura"},
+  {c:"SH",ar:"سانت هيلانة",en:"Saint Helena",cur:"SHP",rg:"africa",k:[24,21,18],mk:21,kd:0,tz:"Atlantic/St_Helena"},
+  {c:"AU",ar:"أستراليا",en:"Australia",cur:"AUD",rg:"oceania",k:[24,22,18],mk:22,kd:1,tz:"Australia/Sydney",units:[{ar:"ناجت أونصة",en:"1 oz Nugget",oz:1}]},
+  {c:"NZ",ar:"نيوزيلندا",en:"New Zealand",cur:"NZD",rg:"oceania",k:[24,18,14],mk:18,kd:1,tz:"Pacific/Auckland"},
+  {c:"FJ",ar:"فيجي",en:"Fiji",cur:"FJD",rg:"oceania",k:[24,18,14],mk:18,kd:1,tz:"Pacific/Fiji"},
+  {c:"PG",ar:"بابوا غينيا الجديدة",en:"Papua New Guinea",cur:"PGK",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Port_Moresby"},
+  {c:"SB",ar:"جزر سليمان",en:"Solomon Islands",cur:"SBD",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Guadalcanal"},
+  {c:"VU",ar:"فانواتو",en:"Vanuatu",cur:"VUV",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Efate"},
+  {c:"WS",ar:"ساموا",en:"Samoa",cur:"WST",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Apia"},
+  {c:"TO",ar:"تونغا",en:"Tonga",cur:"TOP",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Tongatapu"},
+  {c:"KI",ar:"كيريباتي",en:"Kiribati",cur:"KID",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Kiritimati"},
+  {c:"TV",ar:"توفالو",en:"Tuvalu",cur:"TVD",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Funafuti"},
+  {c:"NR",ar:"ناورو",en:"Nauru",cur:"AUD",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Nauru"},
+  {c:"FM",ar:"ميكرونيزيا",en:"Micronesia",cur:"USD",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Pohnpei"},
+  {c:"MH",ar:"جزر مارشال",en:"Marshall Islands",cur:"USD",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Majuro"},
+  {c:"PW",ar:"بالاو",en:"Palau",cur:"USD",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Palau"},
+  {c:"NC",ar:"كاليدونيا الجديدة",en:"New Caledonia",cur:"XPF",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Noumea"},
+  {c:"PF",ar:"بولينيزيا الفرنسية",en:"French Polynesia",cur:"XPF",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Tahiti"},
+  {c:"GU",ar:"غوام",en:"Guam",cur:"USD",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Guam"},
+  {c:"AS",ar:"ساموا الأمريكية",en:"American Samoa",cur:"USD",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Pago_Pago"},
+  {c:"MP",ar:"جزر ماريانا الشمالية",en:"Northern Mariana Islands",cur:"USD",rg:"oceania",k:[24,21,18],mk:21,kd:0,tz:"Pacific/Saipan"}
 ];
 var CMAP = {}; COUNTRIES.forEach(function(c){ CMAP[c.c] = c; });
-var TZMAP = {}; COUNTRIES.forEach(function(c){ TZMAP[c.tz] = c.c; });
+var TZMAP = {}; COUNTRIES.forEach(function(c){ if (c.tz) TZMAP[c.tz] = c.c; });
+var RMAP = {}; REGIONS.forEach(function(r){ RMAP[r.k] = r; });
+function flagOfCode(cc){ try{ return String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65); }catch(e){ return cc; } }
+
 var LANGMAP = {EG:'EG',SA:'SA',AE:'AE',KW:'KW',QA:'QA',BH:'BH',OM:'OM',JO:'JO',LB:'LB',LY:'LY',
   TN:'TN',DZ:'DZ',MA:'MA',SD:'SD',IQ:'IQ',TR:'TR',US:'US',GB:'GB',DE:'DE',FR:'FR',IT:'IT',ES:'ES',
   CA:'CA',AU:'AU',IN:'IN',PK:'PK',ID:'ID',MY:'MY',NG:'NG',ZA:'ZA'};
@@ -132,7 +472,30 @@ ar:{
   footFx:'أسعار الصرف الرسمية',
   footNote:'كل رقم في التطبيق محسوب من سعر الأونصة العالمي وسعر الصرف الرسمي، مفيش أرقام مكتوبة بالإيد. الأسعار استرشادية لقيمة المعدن، وسعر المحلات بيزيد عليها مصنعية ودمغة وضريبة. مفيش هنا سعر سوق سوداء.',
   install:'ثبّت التطبيق على الشاشة الرئيسية',
-  tabHome:'الأسعار', tabMetals:'المعادن', tabCharts:'الرسم', tabCmp:'مقارنة', tabCur:'العملات', tabCalc:'الحاسبة',
+  tabHome:'الأسعار', tabCalc:'الحاسبة', tabMore:'المزيد',
+  karatMain:'العيار الأساسي', tapKarat:'اضغط على أي عيار يبقى هو الرقم الكبير',
+  curNoCountry:'عملة حسابية أو قديمة مش ليها بلد، متاحة في تحويل العملات تحت.',
+  regionsLbl:'المناطق',
+  fairAbove:'أغلى من متوسط آخر ٣٠ يوم بـ {p}٪ (متوسط {n} قراءة)',
+  fairBelow:'أرخص من متوسط آخر ٣٠ يوم بـ {p}٪ (متوسط {n} قراءة)',
+  fairSame:'حوالين متوسط آخر ٣٠ يوم ({n} قراءة)',
+  fairNoData:'لسه مفيش قراءات كفاية في آخر ٣٠ يوم عشان نقول غالي ولا رخيص — المؤشر بيتبني من قراءات التطبيق المحفوظة على جهازك.',
+  fairTag:'مؤشر ٣٠ يوم',
+  zkTitle:'حاسبة زكاة الدهب', zkWeight:'الوزن', zkKarat:'العيار',
+  zkZakat:'الزكاة (٢.٥٪)', zkValue:'قيمة الدهب',
+  zkUnder:'الوزن أقل من النصاب: ناقص {g} جرام من عيار {k}، فمفيش زكاة على الوزن ده.',
+  zkOver:'الوزن عدّى النصاب ({g} جرام من عيار {k})، فالزكاة ٢.٥٪ من قيمة الدهب.',
+  zkFormula:'النصاب = ٨٥ جرام عيار ٢١ = ٧٤.٣٧٥ جرام ذهب خالص، وبيساوي {g} جرام من عيار {k}. الزكاة = ٢.٥٪ × (الوزن × سعر الجرام من عيار {k}) بسعر المعدن المعروض، من غير مصنعية ولا دمغة.',
+  dailyTitle:'إشعار يومي بالسعر', dailyTime:'الوقت',
+  dailyOn:'مفعّل', dailyOff:'مقفول',
+  dailyEnable:'فعّل الإشعار اليومي', dailyDisable:'اقفل الإشعار اليومي',
+  dailyNotifTitle:'سعر الدهب النهاردة',
+  dailyHint:'الإشعار بيتبعت من الـservice worker بالسعر وقت ما تختار. لو التطبيق مقفول والجهاز مش بيدعم التحديث في الخلفية، الإشعار مش مضمون — الأضمن إنك تفتح التطبيق في الوقت ده.',
+  dailyNeedPerm:'لازم تسمح بالإشعارات من المتصفح عشان الإشعار اليومي يوصلك.',
+  dailyBadTime:'اكتب وقت صحيح.', dailySent:'الإشعار اليومي اتفعّل على {t}.',
+  dailyOffMsg:'الإشعار اليومي اتقفل.',
+  range90:'٩٠ يوم', last90:'آخر ٩٠ يوم',
+  footKarats:'العيارات الافتراضية ٢٤ / ٢١ / ١٨ للبلاد اللي سوقها مش متأكدين منه، ومكتوب جنب كل بلد العيارات اللي بيعرضها. القايمة كلها بالمنطقة: الخليج، الشام، شمال أفريقيا، أوروبا، آسيا، الأمريكتين، أفريقيا، أوقيانوسيا.',
   sheetCountry:'اختار البلد', sheetA:'البلد الأول', sheetB:'البلد التاني',
   searchPh:'ابحث باسم البلد أو العملة…', noRes:'مفيش بلد بالاسم ده',
   errGold:'تعذر تحديث سعر الدهب', errFx:'تعذر تحديث أسعار الصرف', offline:'الجهاز مش متصل بالإنترنت',
@@ -190,7 +553,30 @@ en:{
   footFx:'Official FX rates',
   footNote:'Every number in the app is computed from the global ounce price and the official FX rate; nothing is typed by hand. Prices are indicative metal value, and shop prices add making charge, hallmark and tax. There is no black-market price here.',
   install:'Install the app on your home screen',
-  tabHome:'Prices', tabMetals:'Metals', tabCharts:'Chart', tabCmp:'Compare', tabCur:'FX', tabCalc:'Calc',
+  tabHome:'Prices', tabCalc:'Calc', tabMore:'More',
+  karatMain:'Main karat', tapKarat:'Tap any karat to make it the big number',
+  curNoCountry:'A unit-of-account or legacy currency with no country; it is available in the currency converter below.',
+  regionsLbl:'Regions',
+  fairAbove:'{p}% above the 30-day average ({n} readings)',
+  fairBelow:'{p}% below the 30-day average ({n} readings)',
+  fairSame:'Around the 30-day average ({n} readings)',
+  fairNoData:'Not enough readings in the last 30 days to call it expensive or cheap — this uses the readings the app saved on your device.',
+  fairTag:'30-day check',
+  zkTitle:'Gold zakat calculator', zkWeight:'Weight', zkKarat:'Karat',
+  zkZakat:'Zakat (2.5%)', zkValue:'Gold value',
+  zkUnder:'Below the nisab: {g} g short at {k}K, so no zakat on this weight.',
+  zkOver:'Above the nisab ({g} g at {k}K), so zakat is 2.5% of the gold value.',
+  zkFormula:'Nisab = 85 g of 21K = 74.375 g of pure gold, which equals {g} g at {k}K. Zakat = 2.5% × (weight × price per gram at {k}K) at the metal price shown, with no making charge or hallmark.',
+  dailyTitle:'Daily price notification', dailyTime:'Time',
+  dailyOn:'On', dailyOff:'Off',
+  dailyEnable:'Turn on the daily notification', dailyDisable:'Turn off the daily notification',
+  dailyNotifTitle:'Gold price today',
+  dailyHint:'The notification is sent by the service worker with the price at your chosen time. If the app is closed and the device does not support background updates, it is not guaranteed — the safe way is to open the app at that time.',
+  dailyNeedPerm:'Allow notifications in the browser so the daily notification can reach you.',
+  dailyBadTime:'Enter a valid time.', dailySent:'Daily notification set for {t}.',
+  dailyOffMsg:'Daily notification turned off.',
+  range90:'90 days', last90:'Last 90 days',
+  footKarats:'24 / 21 / 18 are the default karats where a market is not verified, and the karats shown next to each country are the ones it lists. The whole list is grouped by region: Gulf, Levant, North Africa, Europe, Asia, Americas, Africa, Oceania.',
   sheetCountry:'Choose country', sheetA:'First country', sheetB:'Second country',
   searchPh:'Search by country or currency…', noRes:'No country matches that name',
   errGold:'Could not update the gold price', errFx:'Could not update FX rates', offline:'You are offline',
@@ -222,7 +608,8 @@ var state = {
   x:null, xAt:0, s:null, sAt:0, r:null, fxAt:0, metals:{},
   goldSrc:'', fxSrc:'', live:false, lastOk:0, loading:false,
   pickFor:'main', prev:null, hist:[], installEvt:null, flash:false,
-  lang:'ar', theme:'dark', mk:{mode:'pct', val:0}, alerts:[], cmpA:'EG', cmpB:'SA', alertDir:'above'
+  lang:'ar', theme:'dark', mk:{mode:'pct', val:0}, alerts:[], cmpA:'EG', cmpB:'SA', alertDir:'above',
+  mainK:0, zk:{w:85, k:0}, daily:{on:false, time:'10:00', lastDay:''}
 };
 
 /* ================= helpers ================= */
@@ -312,7 +699,7 @@ function lsJSON(k, dflt){
 }
 
 /* ================= math ================= */
-function rt(s, cur){ var i = RIDX[cur]; return i === undefined ? null : s.r[i]; }
+function rt(s, cur){ var i = RIDX[cur]; if (i === undefined || !s || !s.r) return null; return s.r[i]; }
 function unitVal(s, cur, u){
   var r = rt(s, cur); if (!r) return null;
   if (u.oz) return s.x * u.oz * r;
@@ -331,6 +718,7 @@ function valOf(s, cc, key){
 function liveSnap(){ return {t: Date.now(), x: state.x, s: state.s, r: state.r}; }
 
 function karatLabel(k){ return state.lang === 'ar' ? ('عيار ' + an(k)) : (k + 'K'); }
+function mainK(c){ var k = +state.mainK; if (k && c && c.k && c.k.indexOf(k) >= 0) return k; return c ? c.mk : 24; }
 function itemsOf(cc){
   var c = CMAP[cc], out = [];
   c.k.forEach(function(k){
@@ -526,8 +914,8 @@ function sparkSVG(cc, key, w, h){
 }
 
 function renderHome(){
-  var c = CMAP[state.cc], cur = c.cur, snap = liveSnap();
-  var mainKey = 'k' + c.mk;
+  var c = CMAP[state.cc], cur = c.cur, snap = liveSnap(), mkk = mainK(c);
+  var mainKey = 'k' + mkk;
   $('hdrSub').textContent = nm(c) + ' · ' + curName(cur);
   $('cpFlag').innerHTML = flagOf(c);
   $('cpName').textContent = nm(c);
@@ -535,7 +923,7 @@ function renderHome(){
   $('heroTitle').textContent = (state.lang === 'ar' ? 'الدهب في ' : 'Gold in ') + nm(c);
 
   var v = valOf(snap, state.cc, mainKey);
-  $('heroK').textContent = karatLabel(c.mk);
+  $('heroK').textContent = karatLabel(mkk) + ' · ' + (state.lang === 'ar' ? 'الأساسي' : 'main');
   var heroEl = $('heroV');
   setHeroText(heroEl, v, cur);
   paintFlash(heroEl, mainKey, v);
@@ -545,6 +933,17 @@ function renderHome(){
   hd.textContent = dl.txt;
   hd.className = 'hero-d d ' + dl.cls;
   $('heroSp').innerHTML = sparkSVG(state.cc, mainKey, 92, 46);
+
+  var tiles = '';
+  c.k.forEach(function(k){
+    var kv = valOf(snap, state.cc, 'k' + k);
+    tiles += '<button class="ktile' + (k === mkk ? ' on' : '') + '" data-k="' + k + '">' +
+      '<span class="kt-k">' + esc(karatLabel(k)) + '</span>' +
+      '<span class="kt-v num">' + fmtPrice(kv, cur) + '</span>' +
+      '<span class="kt-u">' + esc(cur) + '</span></button>';
+  });
+  $('karatTiles').innerHTML = tiles;
+  renderFair();
 
   var hv = mkApply(v), mkEl = $('heroMk');
   if (mkVal() && hv){
@@ -590,6 +989,7 @@ function renderHome(){
   $('fFx').innerHTML = '<bdi>' + esc(state.fxSrc) + '</bdi> — ' + esc(t('fxRate',{r:fmtRate(rt(snap,'EGP')), c:(state.lang==='ar'?'جنيه':'EGP')})) +
     ' · <bdi>1 ' + cur + ' = ' + fmtRate(1/rt(snap, cur)) + ' ' + t('yLabel') + '</bdi><br>' + t('srcStamp') + ' <bdi>' +
     tLocal(state.fxAt) + '</bdi> · <bdi>' + utcTime(state.fxAt) + ' UTC</bdi>';
+  var fk = $('footKarats'); if (fk) fk.textContent = t('footKarats');
   $('fFormula').innerHTML = state.lang === 'ar'
     ? ('جرام ٢٤ = (سعر الأونصة ÷ <bdi>31.1034768</bdi>) × سعر الصرف<br>' +
        'عيار ٢١ = جرام ٢٤ × <bdi>0.875</bdi> · عيار ٢٢ = × <bdi>0.9167</bdi> · عيار ١٨ = × <bdi>0.75</bdi> · عيار ١٤ = × <bdi>0.5833</bdi><br>' +
@@ -757,7 +1157,7 @@ function renderCharts(){
     pctEl.className = 'pct d ' + pctCls(p);
   } else { pctEl.textContent = ''; pctEl.className = 'pct'; }
   $('chartSub').textContent = label + ' · ' + curName(cur);
-  $('chartRangeChip').textContent = state.range === 7 ? t('last7') : t('last30');
+  $('chartRangeChip').textContent = state.range === 90 ? t('last90') : (state.range === 30 ? t('last30') : t('last7'));
   var tipEl = $('chartTip');
   if (tipEl) tipEl.hidden = true;
 
@@ -932,7 +1332,7 @@ function renderCalc(){
   sel.innerHTML = html;
   var keep = false;
   units.forEach(function(u){ if (u.key === prev) keep = true; });
-  sel.value = keep ? prev : ('k' + c.mk);
+  sel.value = keep ? prev : ('k' + mainK(c));
   calcRun();
 }
 function calcRun(){
@@ -950,19 +1350,39 @@ function calcRun(){
 }
 
 /* ================= country sheet ================= */
+function karatChips(c){
+  return c.k.map(function(k){ return loc(k); }).join(' / ');
+}
 function buildCountryList(q){
   var qq = (q || '').trim().toLowerCase();
-  var html = '';
-  COUNTRIES.forEach(function(c){
-    var hay = (c.ar + ' ' + c.en + ' ' + c.cur + ' ' + c.c + ' ' + CUR[c.cur].ar + ' ' + CUR[c.cur].en).toLowerCase();
-    if (qq && hay.indexOf(qq) < 0) return;
-    var on = (state.pickFor === 'main' ? state.cc : (state.pickFor === 'A' ? (state.cmpA || state.cc) : (state.cmpB || 'SA'))) === c.c;
-    html += '<button class="crow2' + (on ? ' on' : '') + '" data-cc="' + c.c + '">' +
-      '<span class="flag">' + flagOf(c) + '</span>' +
-      '<span class="n"><b>' + esc(nm(c)) + '</b><small>' + esc(state.lang === 'ar' ? c.en : c.ar) + ' · ' + c.cur + '</small></span>' +
-      '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></button>';
+  var html = '', shown = 0;
+  var curSel = state.pickFor === 'main' ? state.cc : (state.pickFor === 'A' ? (state.cmpA || state.cc) : (state.cmpB || 'SA'));
+  REGIONS.forEach(function(rg){
+    var rows = '', n = 0;
+    COUNTRIES.forEach(function(c){
+      if (c.rg !== rg.k) return;
+      var hay = (c.ar + ' ' + c.en + ' ' + c.cur + ' ' + c.c + ' ' + CUR[c.cur].ar + ' ' + CUR[c.cur].en).toLowerCase();
+      if (qq && hay.indexOf(qq) < 0) return;
+      var on = curSel === c.c;
+      n++;
+      rows += '<button class="crow2' + (on ? ' on' : '') + '" data-cc="' + c.c + '">' +
+        '<span class="flag">' + flagOf(c) + '</span>' +
+        '<span class="n"><b>' + esc(nm(c)) + '</b><small>' + esc(state.lang === 'ar' ? c.en : c.ar) + ' · ' + c.cur +
+        ' · ' + esc(karatChips(c)) + '</small></span>' +
+        '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></button>';
+    });
+    if (!n) return;
+    shown += n;
+    html += '<div class="reg-h"><span>' + esc(state.lang === 'ar' ? rg.ar : rg.en) + '</span><em>' + loc(n) + '</em></div>' + rows;
   });
-  $('cList').innerHTML = html || '<div class="no-res">' + esc(t('noRes')) + '</div>';
+  if (!shown){
+    var hit = null;
+    CURKEYS.forEach(function(k){ if (!hit && k.toLowerCase() === qq) hit = k; });
+    html = hit
+      ? '<div class="no-res">' + esc(curName(hit)) + ' (' + hit + ') — ' + esc(t('curNoCountry')) + '</div>'
+      : '<div class="no-res">' + esc(t('noRes')) + '</div>';
+  }
+  $('cList').innerHTML = html;
 }
 function openSheet(which){
   state.pickFor = which;
@@ -983,7 +1403,7 @@ function closeSheet(){
 function setCountry(cc){
   if (!CMAP[cc]) return;
   state.cc = cc;
-  state.chartKey = 'k' + CMAP[cc].mk;
+  state.chartKey = 'k' + mainK(CMAP[cc]);
   lsSet(LS.country, cc);
   var home = $('tab-home');
   home.classList.remove('swap'); void home.offsetWidth; home.classList.add('swap');
@@ -1128,7 +1548,7 @@ function shareText(){
   var txt = head + '\n' + lines.join('\n');
   var ozLocal = valOf(snap, state.cc, 'oz');
   txt += '\n' + t('shareOunce') + ': $' + nf(state.x, 2) + ' (' + fmtPrice(ozLocal, cur) + ' ' + cur + ')';
-  txt += '\n' + t('shareUpdated') + ': ' + dtFull(Date.now()) + ' (' + c.tz + ')';
+  txt += '\n' + t('shareUpdated') + ': ' + dtFull(Date.now()) + (c.tz ? ' (' + c.tz + ')' : '');
   txt += '\n' + t('shareSource') + ': api.gold-api.com · ' + state.fxSrc;
   txt += '\nhttps://mahmoud11ashraf22-code.github.io/gold-prices/';
   return txt;
@@ -1182,8 +1602,10 @@ var LBL = {
   allPricesTitle:'allPrices', metalsTitle:'metalsTitle', chartsTitle:'chartsTitle', r7Btn:'range7',
   r30Btn:'range30', cmpTitle:'cmpTitle', footTitle:'footTitle', fGoldLbl:'footGold',
   fSilverLbl:'footSilver', fFxLbl:'footFx', footNote:'footNote', install:'install',
-  tabLblHome:'tabHome', tabLblMetals:'tabMetals', tabLblCharts:'tabCharts', tabLblCmp:'tabCmp',
-  tabLblCur:'tabCur', tabLblCalc:'tabCalc'
+  tabLblHome:'tabHome', tabLblCalc:'tabCalc', tabLblMore:'tabMore',
+  zkTitle:'zkTitle', zkWeightLbl:'zkWeight', zkKaratLbl:'zkKarat',
+  zkValueLbl:'zkValue', zkOutLbl:'zkZakat',
+  dailyTitle:'dailyTitle', dailyTimeLbl:'dailyTime'
 };
 function applyLang(){
   Object.keys(LBL).forEach(function(id){
@@ -1196,9 +1618,13 @@ function applyLang(){
   $('langBtn').title = t('langTitle');
   $('langBtn').setAttribute('aria-label', t('langTitle'));
   $('searchIn').placeholder = t('searchPh');
-  document.title = state.lang === 'ar' ? 'أسعار الدهب والفضة في العالم — ٣٠ بلد' : 'Gold and silver prices worldwide — 30 countries';
+  document.title = state.lang === 'ar'
+    ? ('أسعار الدهب والفضة في العالم — ' + an(COUNTRIES.length) + ' بلد')
+    : ('Gold and silver prices worldwide — ' + COUNTRIES.length + ' countries');
   setTheme(state.theme, false);
   fillCurSelects();
+  renderZk();
+  renderDaily();
 }
 function setLang(lg, save){
   state.lang = lg === 'en' ? 'en' : 'ar';
@@ -1302,6 +1728,7 @@ function renderAll(flash){
   renderCmp();
   renderCur();
   renderCalc();
+  renderZk();
   renderAlerts();
   renderPerm();
   state.flash = false;
@@ -1349,7 +1776,7 @@ function detectCountry(){
 }
 function switchTab(tb){
   state.tab = tb;
-  ['home','metals','charts','cmp','cur','calc'].forEach(function(k){
+  ['home','calc','more'].forEach(function(k){
     var el = $('tab-' + k);
     if (el) el.hidden = (k !== tb);
   });
@@ -1357,7 +1784,163 @@ function switchTab(tb){
     b.classList.toggle('on', b.getAttribute('data-tab') === tb);
   });
   window.scrollTo({top:0, behavior: reduced() ? 'auto' : 'smooth'});
-  if (tb === 'charts') renderCharts();
+  if (tb === 'more') renderCharts();
+}
+
+/* ================= fair / expensive-or-cheap (30-day average) ================= */
+function fairStat(){
+  var c = CMAP[state.cc], key = 'k' + mainK(c);
+  var pts = series(state.cc, key, 30);
+  var curV = valOf(liveSnap(), state.cc, key);
+  if (pts.length < 6 || !(curV > 0)) return {cls:'na', txt: t('fairNoData'), pct:null};
+  var sum = 0; pts.forEach(function(p){ sum += p.v; });
+  var avg = sum / pts.length;
+  if (!(avg > 0)) return {cls:'na', txt: t('fairNoData'), pct:null};
+  var d = (curV - avg) / avg * 100;
+  if (Math.abs(d) < 0.5) return {cls:'flat', txt: t('fairSame', {n: loc(pts.length)}), pct: d};
+  return {cls: d > 0 ? 'up' : 'down',
+    txt: t(d > 0 ? 'fairAbove' : 'fairBelow', {p: nf(Math.abs(d), 1), n: loc(pts.length)}), pct: d};
+}
+function renderFair(){
+  var el = $('fairBox'); if (!el) return;
+  var f = fairStat();
+  el.hidden = false;
+  el.className = 'fair ' + f.cls;
+  el.textContent = (f.cls === 'na' ? '' : t('fairTag') + ': ') + f.txt;
+}
+
+/* ================= zakat ================= */
+var ZK_RATE = 2.5, NISAB_G21 = 85, NISAB_PURE = NISAB_G21 * 21 / 24;
+function nisabFor(k){ return NISAB_PURE * 24 / k; }
+function zkKarats(){
+  var c = CMAP[state.cc], out = [];
+  c.k.concat([24,22,21,18,14,9]).forEach(function(k){ if (out.indexOf(k) < 0) out.push(k); });
+  out.sort(function(a,b){ return b - a; });
+  return out;
+}
+function saveZk(){
+  var w = parseFloat($('zkWeight').value);
+  state.zk = {w: (isFinite(w) && w > 0) ? w : 0, k: +$('zkKarat').value || 0};
+  lsSet(LS.zk, JSON.stringify(state.zk));
+}
+function renderZk(){
+  var c = CMAP[state.cc], cur = c.cur, sel = $('zkKarat');
+  if (!sel || !$('zkWeight')) return;
+  var prev = +sel.value, list = zkKarats(), opts = '';
+  list.forEach(function(k){ opts += '<option value="' + k + '">' + esc(karatLabel(k)) + '</option>'; });
+  sel.innerHTML = opts;
+  var want = (prev && list.indexOf(prev) >= 0) ? prev : ((state.zk.k && list.indexOf(state.zk.k) >= 0) ? state.zk.k : mainK(c));
+  sel.value = String(want);
+  var k = +sel.value, w = parseFloat($('zkWeight').value);
+  if (!(state.x > 0) || !state.r){
+    $('zkUnit').textContent = t('gram');
+    $('zkChip').textContent = state.lang === 'ar' ? '٢.٥٪' : '2.5%';
+    $('zkFormula').textContent = t('zkFormula', {g: nf(nisabFor(k), 2), k: loc(k)});
+    $('zkValue').textContent = '—'; $('zkOut').textContent = '—'; $('zkHint').textContent = '';
+    return;
+  }
+  var per = valOf(liveSnap(), state.cc, 'k' + k);
+  var need = nisabFor(k);
+  $('zkUnit').textContent = t('gram');
+  $('zkChip').textContent = state.lang === 'ar' ? '٢.٥٪' : '2.5%';
+  $('zkFormula').textContent = t('zkFormula', {g: nf(need, 2), k: loc(k)});
+  if (!(w > 0) || !per){
+    $('zkValue').textContent = '—';
+    $('zkOut').textContent = '—';
+    $('zkHint').textContent = '';
+    return;
+  }
+  var value = w * per;
+  $('zkValue').textContent = fmtPrice(value, cur) + ' ' + cur;
+  if (w < need){
+    $('zkOut').textContent = '0 ' + cur;
+    $('zkHint').textContent = t('zkUnder', {g: nf(need - w, 2), k: loc(k)});
+  } else {
+    $('zkOut').textContent = fmtPrice(value * ZK_RATE / 100, cur) + ' ' + cur;
+    $('zkHint').textContent = t('zkOver', {g: nf(need, 2), k: loc(k)});
+  }
+}
+
+/* ================= daily notification ================= */
+function dailyLoad(){
+  var d = lsJSON(LS.daily, null), out = {on:false, time:'10:00', lastDay:''};
+  if (d && typeof d === 'object'){
+    out.on = !!d.on;
+    if (/^\d{2}:\d{2}$/.test(String(d.time))) out.time = d.time;
+    out.lastDay = d.lastDay || '';
+  }
+  return out;
+}
+function dailySave(){ lsSet(LS.daily, JSON.stringify(state.daily)); }
+function postDaily(){
+  try{
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.ready.then(function(reg){
+      if (reg.active) reg.active.postMessage({type:'gp-daily', payload: state.daily});
+      if (state.daily.on && reg.periodicSync && reg.periodicSync.register){
+        try{ reg.periodicSync.register('gp-daily', {minInterval: 3*3600*1000}).catch(function(){}); }catch(e){}
+      }
+    }).catch(function(){});
+  }catch(e){}
+}
+function renderDaily(){
+  if (!state.daily) return;
+  var on = !!state.daily.on, chip = $('dailyChip'), btn = $('dailyBtn'), hint = $('dailyHint');
+  if (!chip) return;
+  chip.textContent = on ? t('dailyOn') : t('dailyOff');
+  chip.style.color = on ? 'var(--up)' : '';
+  btn.textContent = on ? t('dailyDisable') : t('dailyEnable');
+  var tEl = $('dailyTime');
+  if (tEl && document.activeElement !== tEl) tEl.value = state.daily.time;
+  hint.textContent = t('dailyHint');
+}
+function dailyNotify(body){
+  var title = t('dailyNotifTitle');
+  try{
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller){
+      navigator.serviceWorker.controller.postMessage({type:'gp-notify', title:title,
+        opts:{body:body, icon:'icon.svg', badge:'icon.svg', tag:'gp-daily', data:{url:'./'}}});
+      return true;
+    }
+    if ('Notification' in window && Notification.permission === 'granted'){
+      new Notification(title, {body:body, icon:'icon.svg'});
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+function dailyBody(){
+  var c = CMAP[state.cc], cur = c.cur;
+  var v = valOf(liveSnap(), state.cc, 'k' + mainK(c));
+  var parts = [];
+  if (v > 0) parts.push(karatLabel(mainK(c)) + ' ' + fmtPrice(v, cur) + ' ' + cur);
+  if (state.x > 0) parts.push(t('goldOunce') + ' $' + nf(state.x, 2));
+  return parts.join(' · ') || t('loading');
+}
+function checkDaily(){
+  var d = state.daily;
+  if (!d || !d.on) return;
+  var now = new Date();
+  var today = now.getFullYear() + '-' + ('0' + (now.getMonth()+1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+  if (d.lastDay === today) return;
+  var mins = now.getHours() * 60 + now.getMinutes();
+  var want = parseInt(d.time.slice(0,2), 10) * 60 + parseInt(d.time.slice(3,5), 10);
+  if (mins < want || mins - want > 90) return;
+  if (dailyNotify(dailyBody())){ d.lastDay = today; dailySave(); }
+}
+function dailyToggle(){
+  if (state.daily.on){
+    state.daily.on = false; dailySave(); renderDaily(); postDaily();
+    toast(t('dailyOffMsg'));
+    return;
+  }
+  var tv = ($('dailyTime').value || '10:00');
+  if (!/^\d{2}:\d{2}$/.test(tv)){ toast(t('dailyBadTime')); return; }
+  state.daily.time = tv; state.daily.on = true; state.daily.lastDay = '';
+  dailySave(); renderDaily(); postDaily();
+  if (!('Notification' in window) || Notification.permission === 'denied') toast(t('dailyNeedPerm'));
+  else if (Notification.permission !== 'granted') askPerm();
+  toast(t('dailySent', {t: tv}));
 }
 
 /* ================= init ================= */
@@ -1369,11 +1952,13 @@ function init(){
   var mk = lsJSON(LS.mk, null);
   if (mk && (mk.mode === 'pct' || mk.mode === 'amt') && isFinite(mk.val)) state.mk = {mode:mk.mode, val:Math.max(0, +mk.val)};
   state.cc = detectCountry();
+  var mk0 = parseInt(lsGet(LS.maink, '0'), 10);
+  state.mainK = (isFinite(mk0) && mk0 > 0) ? mk0 : 0;
   state.cmpA = state.cc;
   state.cmpB = (state.cc === 'SA' ? 'AE' : 'SA');
   var b = lsGet(LS.base, '');
   state.base = (b && CUR[b]) ? b : CMAP[state.cc].cur;
-  state.chartKey = 'k' + CMAP[state.cc].mk;
+  state.chartKey = 'k' + mainK(CMAP[state.cc]);
 
   var c0 = lsJSON(LS.last, null);
   if (c0 && c0.x > 0 && Array.isArray(c0.r)){
@@ -1388,6 +1973,11 @@ function init(){
   setLang(state.lang, false);
   setTheme(state.theme, false);
   $('mkVal').value = state.mk.val ? state.mk.val : 0;
+  state.daily = dailyLoad();
+  var zk = lsJSON(LS.zk, null);
+  if (zk && isFinite(zk.w) && zk.w > 0) $('zkWeight').value = zk.w;
+  if (zk && isFinite(zk.k) && zk.k > 0) state.zk.k = zk.k;
+  renderZk(); renderDaily(); postDaily();
   renderAll(false);
   renderPerm();
   if (state.lastOk){
@@ -1396,6 +1986,15 @@ function init(){
   }
 
   $('pickBtn').addEventListener('click', function(){ openSheet('main'); });
+  $('karatTiles').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.ktile') : null;
+    if (!b) return;
+    var k = +b.getAttribute('data-k');
+    if (!k) return;
+    state.mainK = k; lsSet(LS.maink, String(k));
+    state.chartKey = 'k' + k;
+    renderHome(); renderAlerts(); renderCalc();
+  });
   $('cmpA').addEventListener('click', function(){ openSheet('A'); });
   $('cmpB').addEventListener('click', function(){ openSheet('B'); });
   $('sheetX').addEventListener('click', closeSheet);
@@ -1438,6 +2037,12 @@ function init(){
     convCalc();
   });
   ['cWeight','cAmount'].forEach(function(id){ $(id).addEventListener('input', calcRun); });
+  $('zkWeight').addEventListener('input', function(){ renderZk(); saveZk(); });
+  $('zkKarat').addEventListener('change', function(){ renderZk(); saveZk(); });
+  $('dailyBtn').addEventListener('click', dailyToggle);
+  $('dailyTime').addEventListener('change', function(){
+    state.daily.time = this.value || '10:00'; dailySave(); postDaily(); renderDaily();
+  });
   $('cUnit').addEventListener('change', calcRun);
   $('quickW').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button') : null;
@@ -1508,8 +2113,10 @@ function init(){
   setInterval(function(){ if (!document.hidden) refreshFast(); }, 30000);
   setInterval(function(){ if (!document.hidden) refresh(); }, 3600000);
   setInterval(statusLine, 15000);
+  setInterval(checkDaily, 60000);
+  setTimeout(checkDaily, 5000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) refresh(); });
-  setInterval(function(){ if (state.tab === 'charts') renderCharts(); }, 60000);
+  setInterval(function(){ if (state.tab === 'more') renderCharts(); }, 60000);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
