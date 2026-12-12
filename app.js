@@ -1367,8 +1367,8 @@ function buildCountryList(q){
       n++;
       rows += '<button class="crow2' + (on ? ' on' : '') + '" data-cc="' + c.c + '">' +
         '<span class="flag">' + flagOf(c) + '</span>' +
-        '<span class="n"><b>' + esc(nm(c)) + '</b><small>' + esc(state.lang === 'ar' ? c.en : c.ar) + ' · ' + c.cur +
-        ' · <bdi dir="ltr">' + esc(karatChips(c)) + '</bdi></small></span>' +
+        '<span class="n"><b>' + esc(nm(c)) + '</b><small><bdi dir="ltr">' + esc(state.lang === 'ar' ? c.en : c.ar) + ' · ' + c.cur +
+        ' · ' + esc(karatChips(c)) + '</bdi></small></span>' +
         '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></button>';
     });
     if (!n) return;
