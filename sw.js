@@ -1,4 +1,4 @@
-const CACHE = 'as3ar-v6';
+const CACHE = 'as3ar-v7';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 const DAILY_KEY = './__daily.json';
 

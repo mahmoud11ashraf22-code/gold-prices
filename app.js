@@ -1025,6 +1025,18 @@ function renderHome(){
   $('srcCalc').textContent = 'api.gold-api.com';
   $('srcFx').textContent = state.fxSrc + ' · ' + tLocal(state.fxAt);
   $('srcMetals').textContent = 'api.gold-api.com · ' + utcTime(state.xAt) + ' UTC';
+
+  var fxRow = $('fxRow');
+  if (fxRow){
+    var rUsd = (cur === 'USD') ? null : rt(snap, cur);
+    fxRow.style.display = rUsd ? '' : 'none';
+    if (rUsd){
+      $('fxVal').textContent = fmtRate(rUsd);
+      $('fxLbl2').textContent = state.lang === 'ar' ? 'الدولار الأمريكي' : 'US dollar';
+      $('fxUnit2').textContent = curName(cur) + ' · ' + cur;
+      $('fxStamp').textContent = state.fxAt ? (t('srcStamp') + ' ' + tLocal(state.fxAt)) : '';
+    }
+  }
   $('alertCur').textContent = cur;
 
   $('fGold').innerHTML = '<bdi>' + esc(state.goldSrc || 'api.gold-api.com') + '</bdi> — <bdi>$' + nf(state.x, 2) +
