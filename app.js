@@ -451,7 +451,7 @@ ar:{
   mkHintZero:'المصنعية صفر — اللي فوق سعر المعدن بس، من غير أي زيادة.',
   mkHintOn:'المصنعية رقم تقديري إنت اللي كتبته وبيتضاف على سعر المعدن. ده مش سعر محل حقيقي ولا حاجة من المصدر، والمحلات بتختلف في المصنعية والدمغة والضريبة.',
   mkMetal:'المعدن', mkShop:'سعر المحل التقديري',
-  allPrices:'كل الأسعار', metalsTitle:'المعادن', metalsHint:'الأسعار محسوبة من سعر الأونصة العالمي × سعر الصرف الرسمي. البلاتين والبلاديوم والفضة من نفس مصدر الدهب، ولما مصدر معدن ما يردش بنكتب «غير متاح».',
+  allPrices:'كل الأسعار', metalsTitle:'المعادن', metalsHint:'الأسعار محسوبة من سعر الأونصة العالمي × سعر الصرف، والاتنين من المصدرين المكتوبين تحت. البلاتين والبلاديوم والفضة من نفس مصدر الدهب، ولما مصدر معدن ما يردش بنكتب «غير متاح».',
   gram:'جرام', ounce:'أونصة', goldOunce:'أونصة الذهب', ounceUsd:'الأونصة بالدولار', globalRef:'المرجع العالمي',
   silverGram:'فضة ٩٩٩ — جرام', silverOunce:'أونصة الفضة',
   chartsTitle:'الرسم البياني', range7:'٧ أيام', range30:'٣٠ يوم', savedReadings:'قراءات محفوظة',
@@ -473,13 +473,13 @@ ar:{
   cmpNoData:'مفيش سعر متاح للمقارنة دلوقتي.',
   cvTitle:'تحويل سريع', amount:'مبلغ', equals:'يساوي', swapDir:'⇅ اعكس الاتجاه',
   curVs:'العملات مقابل', change:'تغيير',
-  curHint:'سعر الصرف الرسمي من المصدر المعلن، مش سعر السوق الموازي.',
+  curHint:'سعر الصرف من open.er-api.com — أسعار مجمّعة من مصادر بنكية معلنة، مش سعر السوق الموازي.',
   curHint2:'العمود يعني: وحدة واحدة من العملة بتساوي كام من عملة البلد المختار.',
   calcTitle:'حاسبة الدهب', weight:'الوزن', value:'القيمة', backK:'يقابلها وزن',
   calcHint:'الحساب بسعر المعدن المعروض فوق (أونصة عالمية × سعر الصرف × معامل العيار)، من غير مصنعية ولا دمغة ولا ضريبة محلات.',
   footTitle:'مصادر الأسعار وتوقيتها', footGold:'سعر الذهب العالمي (أونصة)', footSilver:'سعر الفضة العالمي (أونصة)',
-  footFx:'أسعار الصرف الرسمية',
-  footNote:'كل رقم في التطبيق محسوب من سعر الأونصة العالمي وسعر الصرف الرسمي، مفيش أرقام مكتوبة بالإيد. الأسعار استرشادية لقيمة المعدن، وسعر المحلات بيزيد عليها مصنعية ودمغة وضريبة. مفيش هنا سعر سوق سوداء.',
+  footFx:'سعر الصرف (open.er-api.com)',
+  footNote:'كل رقم في التطبيق محسوب من سعر الأونصة العالمي × سعر الصرف، مفيش أرقام مكتوبة بالإيد. سعر الأونصة من gold-api.com، وهو موقع مجاني بيجمّع سعر السوق العالمي الفوري — مش التسعير الرسمي بتاع LBMA. سعر الصرف من open.er-api.com، أسعار مجمّعة من مصادر بنكية — مش سعر السوق الموازي. الأسعار استرشادية لقيمة المعدن، وسعر المحلات بيزيد عليها مصنعية ودمغة وضريبة.',
   install:'ثبّت التطبيق على الشاشة الرئيسية',
   tabHome:'الأسعار', tabCalc:'الحاسبة', tabMore:'المزيد',
   karatMain:'العيار الأساسي', tapKarat:'اضغط على أي عيار يبقى هو الرقم الكبير',
@@ -553,7 +553,7 @@ en:{
   mkHintZero:'Making charge is zero — the prices above are metal value only.',
   mkHintOn:'The making charge is your own estimate added on top of the metal price. It is not a real shop price and not from the source; shops differ on making charge, hallmark and tax.',
   mkMetal:'Metal', mkShop:'Estimated shop price',
-  allPrices:'All prices', metalsTitle:'Metals', metalsHint:'Prices are computed from the global ounce price × the official FX rate. Platinum, palladium and silver come from the same source as gold; when a metal does not answer we show "Unavailable".',
+  allPrices:'All prices', metalsTitle:'Metals', metalsHint:'Prices are computed from the global ounce price × the FX rate, both from the sources listed below. Platinum, palladium and silver come from the same source as gold; when a metal does not answer we show "Unavailable".',
   gram:'gram', ounce:'ounce', goldOunce:'Gold ounce', ounceUsd:'Ounce in USD', globalRef:'Global benchmark',
   silverGram:'Silver 999 — gram', silverOunce:'Silver ounce',
   chartsTitle:'Chart', range7:'7 days', range30:'30 days', savedReadings:'Saved readings',
@@ -575,13 +575,13 @@ en:{
   cmpNoData:'No price available to compare right now.',
   cvTitle:'Quick convert', amount:'Amount', equals:'Equals', swapDir:'⇅ Swap direction',
   curVs:'Currencies vs', change:'Change',
-  curHint:'The official rate from the published source, not the parallel-market rate.',
+  curHint:'The rate comes from open.er-api.com, aggregated from published bank sources — not the parallel-market rate.',
   curHint2:'The column means: one unit of the currency equals how much of the selected country currency.',
   calcTitle:'Gold calculator', weight:'Weight', value:'Value', backK:'Equals weight',
   calcHint:'The calculation uses the metal price shown above (global ounce × FX rate × karat factor), with no making charge, hallmark or shop tax.',
   footTitle:'Sources and timestamps', footGold:'Global gold price (ounce)', footSilver:'Global silver price (ounce)',
-  footFx:'Official FX rates',
-  footNote:'Every number in the app is computed from the global ounce price and the official FX rate; nothing is typed by hand. Prices are indicative metal value, and shop prices add making charge, hallmark and tax. There is no black-market price here.',
+  footFx:'FX rate (open.er-api.com)',
+  footNote:'Every number in the app is computed from the global ounce price × the FX rate; nothing is typed by hand. The ounce price comes from gold-api.com, a free site that aggregates the live global market price — not the official LBMA benchmark. The FX rate comes from open.er-api.com, aggregated from published bank sources — not the parallel-market rate. Prices are indicative metal value, and shop prices add making charge, hallmark and tax.',
   install:'Install the app on your home screen',
   tabHome:'Prices', tabCalc:'Calc', tabMore:'More',
   karatMain:'Main karat', tapKarat:'Tap any karat to make it the big number',
@@ -1819,7 +1819,7 @@ function hasEmojiFlags(){
 }
 function flagOf(c){
   if (FLAG_OK === null) FLAG_OK = hasEmojiFlags();
-  return FLAG_OK ? c.flag : '<span class="fcode">' + c.c + '</span>';
+  return FLAG_OK ? flagOfCode(c.c) : '<span class="fcode">' + c.c + '</span>';
 }
 function detectCountry(){
   var saved = lsGet(LS.country, '');
